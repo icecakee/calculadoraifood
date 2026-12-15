@@ -285,6 +285,117 @@
         font-weight: 800; font-variant-numeric: tabular-nums; margin: 2px 0;
       }
 
+      /* ---------- Abas ---------- */
+      .tabs {
+        position: sticky; top: 10px; z-index: 30;
+        display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+        margin: 22px 0 4px; padding: 6px;
+        background: rgba(13, 11, 9, 0.94); border: 2px solid var(--line);
+        border-radius: 999px; backdrop-filter: blur(8px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      }
+      .tabs button {
+        min-height: 58px; padding: 8px 6px; border: 0; border-radius: 999px;
+        background: transparent; color: var(--muted);
+        font-weight: 900; font-size: clamp(0.92rem, 3.6vw, 1.05rem); line-height: 1.15;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .tabs button[aria-selected="true"] { background: var(--orange); color: #1a0e00; }
+      .panel[hidden] { display: none; }
+
+      /* ---------- Hits / Campanha ---------- */
+      .faixas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 20px; }
+      .faixa-btn {
+        min-height: 92px; padding: 14px 6px; border-radius: 16px; text-align: center;
+        background: var(--inset); border: 2px solid var(--line); color: var(--text);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .faixa-btn .f-desc { display: block; font-size: 1.32rem; font-weight: 900; color: var(--orange-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .faixa-btn .f-range { display: block; color: var(--muted); font-size: 0.86rem; font-weight: 700; line-height: 1.35; margin-top: 3px; }
+      .faixa-btn .f-conta { display: none; margin-top: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+      .faixa-btn .f-tag { display: none; margin-top: 5px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }
+      .faixa-btn.entra .f-conta, .faixa-btn.nao-entra .f-conta,
+      .faixa-btn.entra .f-tag, .faixa-btn.nao-entra .f-tag { display: block; }
+      .faixa-btn.entra .f-tag { color: var(--green); }
+      .faixa-btn.nao-entra { border-color: rgba(248, 113, 113, 0.45); cursor: not-allowed; }
+      .faixa-btn.nao-entra .f-desc { color: var(--faint); }
+      .faixa-btn.nao-entra .f-tag { color: var(--red); }
+      .faixa-btn:disabled { opacity: 0.72; }
+      .faixa-btn[aria-pressed="true"] { border-color: var(--orange); background: var(--orange-soft); }
+      .faixa-btn[aria-pressed="true"] .f-desc { color: var(--orange); }
+
+      .blocked-hero {
+        border: 2px solid var(--red); border-radius: var(--radius);
+        padding: 22px 20px; background: rgba(248, 113, 113, 0.08);
+      }
+      .blocked-hero .label {
+        font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+        font-size: 0.82rem; color: var(--red);
+      }
+      .blocked-hero .big {
+        font-size: clamp(2rem, 8vw, 3rem); font-weight: 900; line-height: 1.05; margin: 4px 0 6px;
+      }
+      .blocked-hero .exact { color: var(--muted); font-weight: 600; line-height: 1.55; }
+      .blocked-hero .exact strong { color: var(--text); }
+      .strat.impossivel { border-color: rgba(248, 113, 113, 0.55); opacity: 0.78; }
+
+      .alert {
+        border: 2px solid #fbbf24; border-radius: 16px; padding: 14px 16px;
+        color: #fde68a; line-height: 1.5; font-weight: 600; margin: 14px 0 0;
+        background: rgba(251, 191, 36, 0.08);
+      }
+      .alert strong { color: #fff6ec; }
+
+      .strat-grid { display: grid; gap: 12px; margin-top: 14px; }
+      @media (min-width: 860px) { .strat-grid { grid-template-columns: repeat(3, 1fr); } }
+      .strat {
+        background: var(--inset); border: 2px solid var(--line);
+        border-radius: 16px; padding: 16px;
+      }
+      .strat.atual { border-color: var(--orange); background: linear-gradient(180deg, rgba(255,122,0,0.13), rgba(255,122,0,0.03)), var(--inset); }
+      .strat h4 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 900; line-height: 1.3; }
+      .strat .s-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin: 0 0 12px; }
+      .strat .detail-rows .drow { padding: 8px 0; }
+      .strat .detail-rows .drow .v { font-size: 1.05rem; }
+      .strat .s-tag {
+        display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px;
+        background: var(--orange); color: #1a0e00; font-size: 0.78rem; font-weight: 900;
+        letter-spacing: 0.05em; text-transform: uppercase;
+      }
+
+      .two-fields { display: grid; gap: 0 22px; }
+      @media (min-width: 860px) { .two-fields { grid-template-columns: 1fr 1fr; } }
+      .loja-campos { display: grid; gap: 0 22px; }
+      @media (min-width: 860px) { .loja-campos { grid-template-columns: 1fr 1fr; } }
+      .loja-total { margin: 2px 2px 0; color: var(--muted); font-weight: 700; line-height: 1.45; }
+      .loja-total strong { color: var(--orange-2); }
+      .sugerido-box {
+        margin-top: 20px; border: 2px solid var(--orange); border-radius: 16px;
+        padding: 18px; background: linear-gradient(180deg, rgba(255,122,0,0.13), rgba(255,122,0,0.03)), var(--inset);
+      }
+      .sugerido-box h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 900; line-height: 1.3; }
+      .sugerido-box .sug-conta { margin: 0 0 14px; color: var(--muted); line-height: 1.55; }
+      .sugerido-box .sug-conta strong { color: var(--text); }
+      .sug-opcoes { display: grid; gap: 12px; }
+      @media (min-width: 860px) { .sug-opcoes { grid-template-columns: 1fr 1fr; } }
+      .sug-opcao {
+        border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px;
+        background: var(--panel);
+      }
+      .sug-opcao.atual { border-color: var(--green); }
+      .sug-opcao .so-label { display: block; color: var(--faint); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; }
+      .sug-opcao .so-preco { display: block; font-size: 2rem; font-weight: 900; color: var(--orange-2); font-variant-numeric: tabular-nums; line-height: 1.15; margin: 2px 0 4px; }
+      .sug-opcao .so-detalhe { display: block; color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+      .sug-opcao .so-detalhe strong { color: var(--text); }
+      .sug-opcao button {
+        width: 100%; min-height: 54px; margin-top: 12px; border-radius: 12px;
+        border: 2px solid var(--orange); background: var(--orange); color: #1a0e00;
+        font-weight: 900; font-size: 1rem;
+      }
+      .sug-opcao.atual button { background: transparent; border-color: var(--green); color: var(--green); }
+      .section-gap { margin-top: 18px; }
+      .quick-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #1a0e00; }
+
       footer { color: var(--faint); font-size: 0.88rem; text-align: center; padding: 26px 10px 6px; line-height: 1.5; }
 
       /* ---------- Barra fixa de resumo ---------- */
@@ -320,10 +431,18 @@
       </span>
       <h1>Quanto cobrar <span class="hl">no iFood?</span></h1>
       <p class="sub">
-        Toque em <strong>Calcular produto</strong> ou ajuste os valores com os botões <strong>+</strong> e <strong>−</strong>.
-        A conta aparece na hora, sem precisar digitar quase nada.
+        Três abas: precificar o produto, testar o <strong>Hits</strong> e testar a
+        <strong>Campanha Inteligente</strong> — sempre mostrando se você está ganhando dinheiro.
+        Ajuste tudo com os botões <strong>+</strong> e <strong>−</strong>, sem precisar digitar quase nada.
       </p>
 
+      <nav class="tabs" role="tablist" aria-label="Abas da calculadora">
+        <button type="button" role="tab" id="tab-calc" aria-selected="true" aria-controls="panel-calc" data-aba="calc">Calculadora</button>
+        <button type="button" role="tab" id="tab-hits" aria-selected="false" aria-controls="panel-hits" data-aba="hits">Hits</button>
+        <button type="button" role="tab" id="tab-camp" aria-selected="false" aria-controls="panel-camp" data-aba="camp">Campanha Inteligente</button>
+      </nav>
+
+      <div class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
       <!-- Calcular produto -->
       <div class="examples" role="group" aria-label="Calcular produto">
         <button type="button" class="example-btn" id="ex-fatia">
@@ -472,6 +591,267 @@
         <ul id="formula-lista"></ul>
       </section>
 
+      </div><!-- /panel-calc -->
+
+      <!-- ================= ABA HITS ================= -->
+      <div class="panel" id="panel-hits" role="tabpanel" aria-labelledby="tab-hits" hidden>
+        <section class="card section-gap" aria-labelledby="titulo-hits">
+          <h2 id="titulo-hits">Hits: a conta pra receber o preço da loja</h2>
+          <p class="hint">
+            A conta é esta: <strong>preço da loja + desconto da faixa</strong>, e o resultado
+            <strong>dividido por 0,73</strong> (com taxa de 27%). Esse é o preço de lista pra cadastrar no Hits.
+            Aí, depois da taxa e do desconto da faixa, volta exatamente o preço da loja:
+            no seu exemplo, <strong>18 + 8 = 26 · 26 ÷ 0,73 = 35,61 · 35,61 − 27% = 26 − 8 = 18</strong>.
+          </p>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="hits-preco">Preço do produto na loja</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="hits-preco" data-dir="-1" aria-label="Diminuir preço da loja no Hits">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="hits-preco" inputmode="decimal" autocomplete="off" value="18,00" /></div>
+                <button type="button" class="step-btn" data-target="hits-preco" data-dir="1" aria-label="Aumentar preço da loja no Hits">+</button>
+              </div>
+              <p class="note">É o valor que você quer receber líquido, já descontados a taxa e o desconto da faixa. Exemplo: produto de R$ 18,00.</p>
+              <div class="quick-row">
+                <button type="button" class="quick-btn" id="hits-usar-loja">Usar o preço da loja da Calculadora</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hits-custo">Custo do produto</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="hits-custo" data-dir="-1" aria-label="Diminuir custo no Hits">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="hits-custo" inputmode="decimal" autocomplete="off" value="7,65" /></div>
+                <button type="button" class="step-btn" data-target="hits-custo" data-dir="1" aria-label="Aumentar custo no Hits">+</button>
+              </div>
+              <p class="note">Pra saber a sobra de verdade, não só o que você recebe.</p>
+            </div>
+          </div>
+
+          <p class="hint" style="margin-bottom:10px">
+            <strong style="color:var(--text)">Faixa do Hits — regra dura:</strong>
+            o preço de lista tem que estar <strong>dentro</strong> da faixa, senão é impossível entrar naquele desconto.
+            Passou de <strong>R$ 24,99</strong>? Não entra no de R$ 5 — só no de R$ 8, com lista de no mínimo <strong>R$ 25,00</strong>.
+            Abaixo de R$ 15,00 ou acima de R$ 60,00, não entra em nenhum. Faixa em que a sua conta não cai fica travada aqui embaixo.
+          </p>
+          <div class="faixas" role="group" aria-label="Faixa do Hits">
+            <button type="button" class="faixa-btn" data-faixa="5" aria-pressed="false">
+              <span class="f-desc">− R$ 5</span>
+              <span class="f-range">lista de R$ 15,00<br />a R$ 24,99</span>
+              <span class="f-conta"></span>
+              <span class="f-tag"></span>
+            </button>
+            <button type="button" class="faixa-btn" data-faixa="8" aria-pressed="true">
+              <span class="f-desc">− R$ 8</span>
+              <span class="f-range">lista de R$ 25,00<br />a R$ 39,99</span>
+              <span class="f-conta"></span>
+              <span class="f-tag"></span>
+            </button>
+            <button type="button" class="faixa-btn" data-faixa="10" aria-pressed="false">
+              <span class="f-desc">− R$ 10</span>
+              <span class="f-range">lista de R$ 40,00<br />a R$ 60,00</span>
+              <span class="f-conta"></span>
+              <span class="f-tag"></span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="hits-real">Desconto de verdade pro cliente <span class="opt">abaixo da sua conta</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-target="hits-real" data-dir="-1" aria-label="Diminuir desconto de verdade">−</button>
+              <div class="input-box"><span class="prefix">R$</span><input id="hits-real" inputmode="decimal" autocomplete="off" value="0,00" /></div>
+              <button type="button" class="step-btn" data-target="hits-real" data-dir="1" aria-label="Aumentar desconto de verdade">+</button>
+            </div>
+            <p class="note">
+              R$ 0,00 = sua conta cheia: você recebe o preço da loja.
+              R$ 2,00 = lista R$ 2,00 abaixo da sua conta, pro cliente pagar R$ 2,00 a menos — e você recebe um pouco menos que o preço da loja.
+            </p>
+            <p class="note" id="hits-real-note" style="color:var(--orange-2);font-weight:700"></p>
+            <div class="quick-row" role="group" aria-label="Desconto de verdade rápido">
+              <button type="button" class="quick-btn" data-real="0">Sua conta cheia (R$ 0)</button>
+              <button type="button" class="quick-btn" data-real="1">− R$ 1 de verdade</button>
+              <button type="button" class="quick-btn" data-real="2">− R$ 2 de verdade</button>
+              <button type="button" class="quick-btn" data-real="3">− R$ 3 de verdade</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="resultado-hits" aria-live="polite"></div>
+
+        <section class="card section-gap" aria-labelledby="titulo-hits-estrategias">
+          <h2 id="titulo-hits-estrategias">As 3 estratégias, lado a lado</h2>
+          <p class="hint">Mesmo produto, mesma faixa. A primeira é a sua conta; as outras mostram o que acontece se listar diferente.</p>
+          <div id="hits-estrategias"></div>
+        </section>
+
+        <section class="card section-gap" aria-labelledby="titulo-hits-volume">
+          <h2 id="titulo-hits-volume">E o volume? A vitrine compensa?</h2>
+          <p class="hint">
+            Com a sua conta cheia, a sobra por pedido é a mesma da loja — pedido a mais é lucro a mais.
+            Se der desconto de verdade, aqui está o volume que precisa vir pra compensar.
+          </p>
+          <div class="two-fields">
+            <div class="field">
+              <label for="hits-pedidos">Pedidos por dia hoje (deste produto)</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="hits-pedidos" data-dir="-1" data-kind="int" aria-label="Diminuir pedidos por dia no Hits">−</button>
+                <div class="input-box"><input id="hits-pedidos" inputmode="numeric" autocomplete="off" value="20" /></div>
+                <button type="button" class="step-btn" data-target="hits-pedidos" data-dir="1" data-kind="int" aria-label="Aumentar pedidos por dia no Hits">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hits-aumento">Aumento de pedidos esperado no Hits</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="hits-aumento" data-dir="-1" data-kind="percent" aria-label="Diminuir aumento esperado no Hits">−</button>
+                <div class="input-box"><input id="hits-aumento" inputmode="decimal" autocomplete="off" value="30" /><span class="prefix">%</span></div>
+                <button type="button" class="step-btn" data-target="hits-aumento" data-dir="1" data-kind="percent" aria-label="Aumentar aumento esperado no Hits">+</button>
+              </div>
+            </div>
+          </div>
+          <div id="hits-volume" aria-live="polite"></div>
+        </section>
+
+        <section class="card section-gap" aria-labelledby="titulo-hits-rec">
+          <h2 id="titulo-hits-rec">Leitura rápida</h2>
+          <div id="hits-rec"></div>
+          <p class="fine-print" style="color:var(--faint);font-size:0.88rem;line-height:1.5;margin:16px 0 0">
+            Conta usada: <strong>lista = (preço da loja + faixa) ÷ (1 − taxa)</strong>, com a taxa da aba Calculadora
+            (27% → divisor 0,73). Conferindo: <strong>lista − taxa sobre a lista − faixa = preço da loja</strong>.
+            O cliente paga <strong>lista − faixa</strong>.
+            E a lista tem que cair na faixa: <strong>R$ 5 → R$ 15,00 a R$ 24,99 · R$ 8 → R$ 25,00 a R$ 39,99 · R$ 10 → R$ 40,00 a R$ 60,00</strong>.
+            Fora disso, não entra naquele desconto.
+          </p>
+        </section>
+      </div><!-- /panel-hits -->
+
+      <!-- ================= ABA CAMPANHA INTELIGENTE ================= -->
+      <div class="panel" id="panel-camp" role="tabpanel" aria-labelledby="tab-camp" hidden>
+        <section class="card section-gap" aria-labelledby="titulo-camp">
+          <h2 id="titulo-camp">Campanha Inteligente: quem escolhe o cupom é o iFood</h2>
+          <p class="hint">
+            Você não escolhe o cupom nem o preço final do cliente: <strong>o iFood escolhe</strong> —
+            pode ser cupom de 10%, de 50%, “tudo por R$ 15”, o que for.
+            E isso <strong>não muda o seu recebimento</strong>. A sua conta é sempre a mesma:
+            <strong>preço no iFood − taxa − R$ 5 da campanha</strong>.
+            De você só descontam os R$ 5 por pedido; o resto do desconto do cliente quem banca é o iFood.
+            Abaixo já está o seu exemplo: combo de <strong>R$ 54,90</strong>, custo de <strong>R$ 16,28</strong>,
+            com <strong>2 produtos</strong> que na loja custam <strong>R$ 18,00</strong> cada.
+            Se os produtos tiverem preços diferentes na loja — um de <strong>R$ 18,00</strong> e outro de <strong>R$ 15,00</strong>, por exemplo —
+            aparece <strong>um campo de preço pra cada produto</strong>: colocou que são 2, aparecem 2 campos; colocou 5, aparecem 5.
+            E logo abaixo dos preços da loja tem a <strong>opção de preço sugerido</strong>: quanto cadastrar no iFood
+            pra receber exatamente o valor da loja. Se o seu produto custa <strong>R$ 17,00 na loja</strong>, é esse valor
+            que você coloca no campo dele — a conta é <strong>(valor da loja + R$ 5 da campanha) ÷ 0,73</strong>,
+            e o preço sugerido aparece pronto pra usar.
+          </p>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="camp-ticket">Preço do produto / combo no iFood</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-ticket" data-dir="-1" aria-label="Diminuir preço no iFood">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="camp-ticket" inputmode="decimal" autocomplete="off" value="54,90" /></div>
+                <button type="button" class="step-btn" data-target="camp-ticket" data-dir="1" aria-label="Aumentar preço no iFood">+</button>
+              </div>
+              <p class="note">É sobre esse preço que a conta é feita — não sobre o que o cliente paga com o cupom.</p>
+            </div>
+
+            <div class="field">
+              <label for="camp-custo">Custo total do produto / combo</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-custo" data-dir="-1" aria-label="Diminuir custo do combo">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="camp-custo" inputmode="decimal" autocomplete="off" value="16,28" /></div>
+                <button type="button" class="step-btn" data-target="camp-custo" data-dir="1" aria-label="Aumentar custo do combo">+</button>
+              </div>
+              <p class="note">Custo de tudo que vai no pedido, já com embalagem.</p>
+            </div>
+          </div>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="camp-unidades">Quantos produtos vão no pedido / combo</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-unidades" data-dir="-1" data-kind="int" aria-label="Diminuir produtos no combo">−</button>
+                <div class="input-box"><input id="camp-unidades" inputmode="numeric" autocomplete="off" value="2" /></div>
+                <button type="button" class="step-btn" data-target="camp-unidades" data-dir="1" data-kind="int" aria-label="Aumentar produtos no combo">+</button>
+              </div>
+              <p class="note">Aparece um campo de preço da loja pra cada produto: são 2, aparecem 2 campos; são 5, aparecem 5. Até 20 produtos.</p>
+            </div>
+
+            <div class="field">
+              <label for="camp-desconto-loja">Quanto desconta de você, por pedido</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-desconto-loja" data-dir="-1" aria-label="Diminuir desconto da loja">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="camp-desconto-loja" inputmode="decimal" autocomplete="off" value="5,00" /></div>
+                <button type="button" class="step-btn" data-target="camp-desconto-loja" data-dir="1" aria-label="Aumentar desconto da loja">+</button>
+              </div>
+              <p class="note">Padrão da Campanha Inteligente: R$ 5,00 por pedido, seja qual for o desconto do cliente.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="camp-loja-titulo">Preço de cada produto na loja</label>
+            <p class="note" style="margin:0 0 14px">
+              Um campo pra cada produto do combo. Se um custa R$ 18,00 na loja e o outro R$ 15,00,
+              coloque cada preço no seu campo — a comparação é feita pela soma dos dois.
+            </p>
+            <div class="loja-campos" id="camp-loja-campos" role="group" aria-labelledby="camp-loja-titulo"></div>
+            <p class="loja-total" id="camp-loja-total" aria-live="polite"></p>
+          </div>
+
+          <div id="camp-sugerido" aria-live="polite"></div>
+        </section>
+
+        <div id="resultado-camp" aria-live="polite"></div>
+
+        <section class="card section-gap" aria-labelledby="titulo-camp-diluicao">
+          <h2 id="titulo-camp-diluicao">O iFood escolhe o desconto do cliente — seu recebimento não muda</h2>
+          <p class="hint">Olha o que acontece com o mesmo pedido em cada escolha do iFood. O cliente paga valores bem diferentes; você recebe sempre o mesmo, porque de você só saem os R$ 5 da campanha (além da taxa, que já está na conta).</p>
+          <div id="camp-diluicao"></div>
+        </section>
+
+        <section class="card section-gap" aria-labelledby="titulo-camp-volume">
+          <h2 id="titulo-camp-volume">E o volume? A campanha compensa?</h2>
+          <p class="hint">Você abre mão de R$ 5 por pedido em troca de vender mais. Aqui está o aumento mínimo pra empatar — e o lucro se o volume subir como você espera.</p>
+          <div class="two-fields">
+            <div class="field">
+              <label for="camp-pedidos">Pedidos por dia hoje</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-pedidos" data-dir="-1" data-kind="int" aria-label="Diminuir pedidos por dia na campanha">−</button>
+                <div class="input-box"><input id="camp-pedidos" inputmode="numeric" autocomplete="off" value="20" /></div>
+                <button type="button" class="step-btn" data-target="camp-pedidos" data-dir="1" data-kind="int" aria-label="Aumentar pedidos por dia na campanha">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="camp-aumento">Aumento de pedidos esperado na campanha</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="camp-aumento" data-dir="-1" data-kind="percent" aria-label="Diminuir aumento esperado na campanha">−</button>
+                <div class="input-box"><input id="camp-aumento" inputmode="decimal" autocomplete="off" value="30" /><span class="prefix">%</span></div>
+                <button type="button" class="step-btn" data-target="camp-aumento" data-dir="1" data-kind="percent" aria-label="Aumentar aumento esperado na campanha">+</button>
+              </div>
+            </div>
+          </div>
+          <div id="camp-volume" aria-live="polite"></div>
+        </section>
+
+        <section class="card section-gap" aria-labelledby="titulo-camp-rec">
+          <h2 id="titulo-camp-rec">Leitura rápida</h2>
+          <div id="camp-rec"></div>
+          <p class="fine-print" style="color:var(--faint);font-size:0.88rem;line-height:1.5;margin:16px 0 0">
+            Conta usada: você recebe <strong>preço no iFood − taxa sobre esse preço − R$ 5 da campanha</strong>,
+            usando a taxa da aba Calculadora. E o <strong>preço sugerido pra receber o valor da loja</strong> é o caminho inverso:
+            <strong>(soma dos preços da loja + R$ 5) ÷ 0,73</strong> — produto de R$ 17,00 na loja, sozinho, sugere
+            (17 + 5) ÷ 0,73 = <strong>R$ 30,14</strong> no iFood (ou R$ 30,90 arredondado); dois produtos de R$ 17,00 somam
+            R$ 34,00 na loja e sugerem (34 + 5) ÷ 0,73 = <strong>R$ 53,43</strong> (ou R$ 53,90).
+            A comparação com a loja é pela <strong>soma dos preços de cada produto</strong>
+            (um campo pra cada um: 18 + 15 = 33, por exemplo), e a média por produto é o total dividido pela quantidade.
+            O cupom ou preço fixo que o iFood der pro cliente não entra nessa conta:
+            o desconto do cliente além dos seus R$ 5 quem banca é o iFood.
+            Confira no app quais produtos/combos a campanha aceita e se há teto de desconto ou limite por pedido.
+          </p>
+        </section>
+      </div><!-- /panel-camp -->
+
       <footer>Calculadora de precificação iFood</footer>
     </main>
 
@@ -489,6 +869,19 @@
           promo: $("resultado-promo"), formula: $("formula-lista"),
           analise: $("resultado-analise"),
           bar: $("summary-bar"),
+          hitsPreco: $("hits-preco"), hitsCusto: $("hits-custo"), hitsReal: $("hits-real"),
+          hitsPedidos: $("hits-pedidos"), hitsAumento: $("hits-aumento"),
+          hitsRealNote: $("hits-real-note"),
+          resultadoHits: $("resultado-hits"), hitsEstrategias: $("hits-estrategias"),
+          hitsVolume: $("hits-volume"), hitsRec: $("hits-rec"),
+          campTicket: $("camp-ticket"), campCusto: $("camp-custo"),
+          campUnidades: $("camp-unidades"),
+          campLojaCampos: $("camp-loja-campos"), campLojaTotal: $("camp-loja-total"),
+          campSugerido: $("camp-sugerido"),
+          campDescontoLoja: $("camp-desconto-loja"),
+          campPedidos: $("camp-pedidos"), campAumento: $("camp-aumento"),
+          resultadoCamp: $("resultado-camp"), campDiluicao: $("camp-diluicao"),
+          campVolume: $("camp-volume"), campRec: $("camp-rec"),
           usarSugerido: $("usar-sugerido"), usarAtual: $("usar-atual"),
           tipoFixo: $("tipo-fixo"), tipoPct: $("tipo-pct"),
           descontoPrefix: $("desconto-prefix"), descontoLabel: $("desconto-label")
@@ -499,6 +892,13 @@
         var listaManual = false;    // true quando a pessoa mexe no preço de lista
         var ultimoSugerido = null;
         var margemAlvo = 0.20;      // margem mínima (%) que a pessoa quer manter
+        var abaAtual = "calc";      // "calc" | "hits" | "camp"
+        var hitsFaixa = 8;          // desconto da faixa do Hits (5, 8 ou 10)
+        var campLojaValores = [18, 18]; // preço na loja de cada produto do combo
+        var campLojaRenderizados = 0;   // quantos campos de preço estão na tela
+        var campSugeridoExato = null;   // preço no iFood pra receber o valor da loja (centavo)
+        var campSugerido90 = null;      // o mesmo, arredondado pra cima terminando em ,90
+        var ultimoBarraCalc = { sugerido: null, liquido: null };
 
         var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
         function brl(v) { return fmt.format(v); }
@@ -556,10 +956,14 @@
           renderPromo(loja, taxa, taxaValida, custo);
           renderAnalise(taxa, taxaValida, atual, custo, sugerido);
           renderFormula(taxaPct, taxaValida);
-          renderBarra(sugerido, liquidoSugerido);
+          ultimoBarraCalc = { sugerido: sugerido, liquido: liquidoSugerido };
+          renderHits(taxa, taxaValida);
+          renderCampanha(taxa, taxaValida);
+          if (abaAtual === "calc") renderBarra(sugerido, liquidoSugerido);
 
           els.usarSugerido.disabled = sugerido == null;
           els.usarAtual.disabled = !(atual != null && atual > 0);
+          $("hits-usar-loja").disabled = !(loja != null && loja > 0);
         }
 
         function renderPrincipal(loja, taxaPct, taxaValida, exato, sugerido, liquido) {
@@ -894,6 +1298,707 @@
           els.analise.innerHTML = html;
         }
 
+        /* ================= HITS =================
+           A conta do Hits: lista = (preço da loja + faixa) ÷ (1 − taxa).
+           Exemplo (taxa 27%, faixa R$ 8, produto de R$ 18 na loja):
+           18 + 8 = 26 · 26 ÷ 0,73 = 35,61 de lista ·
+           35,61 − 27% = 26 · 26 − 8 = 18. Volta o preço da loja.
+           Cliente paga lista − faixa. Desconto de verdade = listar
+           abaixo dessa conta (cliente paga menos, loja recebe menos). */
+        var FAIXAS = { 5: [15, 24.99], 8: [25, 39.99], 10: [40, 60] };
+
+        function truncCent(v) { return Math.floor(v * 100 + 1e-9) / 100; }
+
+        function contaHits(precoLoja, faixa, descontoReal, taxa, custo) {
+          var soma = precoLoja + faixa;
+          var listaSuaConta = truncCent(soma / (1 - taxa));
+          var lista = listaSuaConta - descontoReal;
+          var clientePaga = lista - faixa;
+          var depoisTaxa = lista * (1 - taxa);
+          var recebe = depoisTaxa - faixa;
+          // No centavo, a conta cheia fecha no preço da loja
+          if (descontoReal === 0 && Math.abs(recebe - precoLoja) < 0.01) recebe = precoLoja;
+          return {
+            soma: soma, listaSuaConta: listaSuaConta, lista: lista,
+            clientePaga: clientePaga, taxaValor: lista * taxa,
+            depoisTaxa: depoisTaxa, recebe: recebe,
+            recebeNormal: precoLoja,
+            precoIfoodNormal: precoLoja / (1 - taxa),
+            sobra: recebe - custo, sobraNormal: precoLoja - custo,
+            diferenca: recebe - precoLoja,
+            naFaixa: lista >= FAIXAS[faixa][0] - 1e-9 && lista <= FAIXAS[faixa][1] + 1e-9
+          };
+        }
+        function pedidosPraEmpatar(sobraNormal, sobraNova) {
+          if (sobraNormal <= 0 || sobraNova <= 0) return null;
+          return sobraNormal / sobraNova - 1; // aumento fracionário necessário
+        }
+        function volumeHtml(pedidos, aumentoPct, sobraNormal, sobraNova, rotuloNovo) {
+          var lucroHoje = pedidos * sobraNormal;
+          var pedidosNovos = pedidos * (1 + aumentoPct / 100);
+          var lucroNovo = pedidosNovos * sobraNova;
+          var empateBruto = pedidosPraEmpatar(sobraNormal, sobraNova);
+          var empate = empateBruto != null && empateBruto < 0.001 ? 0 : empateBruto;
+          var html = '<div class="detail-rows">' +
+            '<div class="drow"><span class="k">Hoje: ' + num(pedidos, 0) + ' pedidos/dia × sobra de ' + brl(sobraNormal) + '</span>' +
+              '<span class="v">' + brl(lucroHoje) + '<small>por dia</small></span></div>' +
+            '<div class="drow"><span class="k">' + rotuloNovo + ': ' + num(pedidosNovos, pedidosNovos % 1 ? 1 : 0) +
+              ' pedidos/dia (+' + num(aumentoPct, 0) + '%) × sobra de ' + brl(sobraNova) + '</span>' +
+              '<span class="v ' + (lucroNovo >= lucroHoje ? "pos" : "neg") + '">' + brl(lucroNovo) + '<small>por dia</small></span></div>' +
+            "</div>";
+          if (empate != null) {
+            var pedidosEmpate = Math.ceil(pedidos * (1 + empate));
+            html += lucroNovo >= lucroHoje
+              ? '<p class="verdict good">Compensa: mesmo abrindo mão de ' + brl(sobraNormal - sobraNova) +
+                ' por pedido, o volume a mais deixa o dia ' + brl(lucroNovo - lucroHoje) + ' melhor. ' +
+                'O empate era com +' + num(empate * 100, 1) + '% de pedidos (' + pedidosEmpate + '/dia).</p>'
+              : '<p class="verdict bad">Ainda não compensa: com +' + num(aumentoPct, 0) + '% de pedidos o dia fica ' +
+                brl(lucroHoje - lucroNovo) + ' pior. Pra empatar, precisa de +' + num(empate * 100, 1) +
+                '% de pedidos (' + pedidosEmpate + '/dia).</p>';
+          } else if (sobraNova <= 0) {
+            html += '<p class="verdict bad">Com sobra negativa por pedido, volume não salva: vender mais só aumenta o prejuízo.</p>';
+          }
+          return html;
+        }
+
+        function renderHits(taxa, taxaValida) {
+          var preco = ler(els.hitsPreco);
+          var custo = ler(els.hitsCusto) || 0;
+          var real = Math.max(0, ler(els.hitsReal) || 0);
+          var precoValido = preco != null && preco > 0 && taxaValida;
+
+          /* Regra dura da faixa: a lista TEM que estar dentro da faixa.
+             R$ 5 → 15,00–24,99 · R$ 8 → 25,00–39,99 · R$ 10 → 40,00–60,00.
+             Passou de 24,99, não entra no de 5; só no de 8, listando
+             no mínimo 25,00. Faixa em que a conta não cai fica travada. */
+
+          // Desconto de verdade não pode derrubar a lista pra baixo do
+          // mínimo da faixa escolhida — abaixo disso, sai do Hits.
+          var maxReal = null;
+          if (precoValido) {
+            var listaContaSel = truncCent((preco + hitsFaixa) / (1 - taxa));
+            maxReal = Math.max(0, Math.round((listaContaSel - FAIXAS[hitsFaixa][0]) * 100) / 100);
+            if (real > maxReal) {
+              real = maxReal;
+              escrever(els.hitsReal, real);
+            }
+          }
+
+          // Em quais faixas a conta realmente entra (lista dentro da faixa)
+          var listasPorFaixa = {};
+          var faixasValidas = [];
+          if (precoValido) {
+            [5, 8, 10].forEach(function (f) {
+              var l = truncCent((preco + f) / (1 - taxa)) - real;
+              listasPorFaixa[f] = l;
+              if (l >= FAIXAS[f][0] - 1e-9 && l <= FAIXAS[f][1] + 1e-9) faixasValidas.push(f);
+            });
+            // Se a faixa escolhida ficou impossível (ex.: lista passou de
+            // 24,99 no desconto de 5), troca sozinho pra faixa que entra.
+            if (faixasValidas.length && faixasValidas.indexOf(hitsFaixa) === -1) {
+              hitsFaixa = faixasValidas[0];
+              maxReal = Math.max(0, Math.round(
+                (truncCent((preco + hitsFaixa) / (1 - taxa)) - FAIXAS[hitsFaixa][0]) * 100) / 100);
+            }
+          }
+          var sugerida = faixasValidas.length ? faixasValidas[0] : null;
+
+          document.querySelectorAll("[data-faixa]").forEach(function (b) {
+            var f = parseFloat(b.getAttribute("data-faixa"));
+            var entra = faixasValidas.indexOf(f) !== -1;
+            b.classList.toggle("entra", precoValido && entra);
+            b.classList.toggle("nao-entra", precoValido && !entra);
+            b.disabled = precoValido && !entra;
+            b.setAttribute("aria-pressed", f === hitsFaixa ? "true" : "false");
+            var contaEl = b.querySelector(".f-conta");
+            var tagEl = b.querySelector(".f-tag");
+            if (precoValido) {
+              contaEl.textContent = "Sua conta: " + brl(listasPorFaixa[f]);
+              tagEl.textContent = entra ? "Entra" : "Não entra";
+              b.setAttribute("aria-label",
+                "Desconto de " + brl(f) + ", lista de " + brl(FAIXAS[f][0]) + " a " + brl(FAIXAS[f][1]) +
+                ". Sua conta dá lista de " + brl(listasPorFaixa[f]) + (entra ? ": entra." : ": não entra, fora da faixa."));
+            } else {
+              contaEl.textContent = "";
+              tagEl.textContent = "";
+              b.removeAttribute("aria-label");
+            }
+          });
+          document.querySelectorAll("[data-real]").forEach(function (b) {
+            var v = parseFloat(b.getAttribute("data-real"));
+            b.setAttribute("aria-pressed", Math.abs(v - real) < 0.005 ? "true" : "false");
+            b.disabled = maxReal != null && v > maxReal + 1e-9;
+          });
+          els.hitsRealNote.textContent = precoValido && maxReal != null
+            ? "Limite da faixa de " + brl(hitsFaixa) + ": no máximo " + brl(maxReal) +
+              " de desconto de verdade. Passando disso, a lista cai abaixo de " + brl(FAIXAS[hitsFaixa][0]) +
+              " e o produto sai do Hits de " + brl(hitsFaixa) + "."
+            : "";
+
+          if (preco == null || preco <= 0 || !taxaValida) {
+            els.resultadoHits.innerHTML =
+              '<section class="card section-gap"><div class="empty-state"><strong>Informe o preço do produto na loja</strong>' +
+              "E confira a taxa na aba Calculadora. A conta do Hits aparece aqui.</div></section>";
+            els.hitsEstrategias.innerHTML = ""; els.hitsVolume.innerHTML = ""; els.hitsRec.innerHTML = "";
+            if (abaAtual === "hits") renderBarraGenerica("Hits", "Informe o preço da loja", "", "");
+            return;
+          }
+
+          var c = contaHits(preco, hitsFaixa, real, taxa, custo);
+          var divisor = num(1 - taxa);
+          var taxaPctTxt = num(taxa * 100, taxa * 100 % 1 ? 1 : 0);
+          var faixaTxt = "R$ " + num(FAIXAS[hitsFaixa][0]) + " a R$ " + num(FAIXAS[hitsFaixa][1]);
+
+          // Caminho pra entrar, quando a conta cai fora de todas as faixas
+          var caminhoFaixa = "";
+          if (!c.naFaixa) {
+            if (c.lista > FAIXAS[hitsFaixa][1]) {
+              var realMinimo = Math.round((c.lista - FAIXAS[hitsFaixa][1]) * 100) / 100;
+              caminhoFaixa = "Pra entrar no de " + brl(hitsFaixa) + ", a lista teria que ser no máximo " +
+                brl(FAIXAS[hitsFaixa][1]) + " — ou seja, dar pelo menos <strong>" + brl(realMinimo) +
+                " de desconto de verdade</strong> acima. Aí o cliente pagaria " +
+                brl(FAIXAS[hitsFaixa][1] - hitsFaixa) + " e você receberia " +
+                brl(FAIXAS[hitsFaixa][1] * (1 - taxa) - hitsFaixa) + ".";
+            } else {
+              caminhoFaixa = "Pra entrar no de " + brl(hitsFaixa) + ", a lista teria que ser no mínimo " +
+                brl(FAIXAS[hitsFaixa][0]) + ". Listando nesse mínimo, o cliente pagaria " +
+                brl(FAIXAS[hitsFaixa][0] - hitsFaixa) + " e você receberia " +
+                brl(FAIXAS[hitsFaixa][0] * (1 - taxa) - hitsFaixa) + ".";
+            }
+          }
+
+          var hero = c.naFaixa
+            ? '<section class="result-hero section-gap" aria-label="Resultado no Hits">' +
+              '<div class="label">Preço de lista pra cadastrar no Hits (faixa de ' + brl(hitsFaixa) + ')</div>' +
+              '<div class="big">' + brl(c.lista) + "</div>" +
+              '<div class="exact">' + brl(preco) + " + " + brl(hitsFaixa) + " = " + brl(c.soma) +
+                " · " + brl(c.soma) + " ÷ " + divisor + " = " + brl(c.listaSuaConta) +
+                (real > 0 ? " · menos " + brl(real) + " de desconto de verdade = " + brl(c.lista) : "") +
+                " · cliente vê −" + brl(hitsFaixa) + " e paga " + brl(c.clientePaga) + "</div>" +
+              '<div class="hero-rows">' +
+                '<div class="hero-row"><span class="k">Faixa do Hits</span><span class="v">Entra <small>(lista entre ' + faixaTxt + ")</small></span></div>" +
+                '<div class="hero-row"><span class="k">Cliente paga</span><span class="v">' + brl(c.clientePaga) +
+                  ' <small>(' + brl(c.lista) + " − " + brl(hitsFaixa) + ")</small></span></div>" +
+                '<div class="hero-row"><span class="k">Você recebe líquido</span><span class="v">' + brl(c.recebe) +
+                  (real === 0 ? ' <small>(= preço da loja)</small>' : "") + "</span></div>" +
+                '<div class="hero-row"><span class="k">Sobra depois do custo (' + brl(custo) + ')</span><span class="v">' + brl(c.sobra) + "</span></div>" +
+                '<div class="hero-row"><span class="k">Diferença pro preço da loja</span><span class="v">' + sinal(c.diferenca) + "</span></div>" +
+              "</div>" +
+            "</section>"
+            : '<section class="blocked-hero section-gap" aria-label="Produto fora das faixas do Hits">' +
+              '<div class="label">Impossível entrar no Hits assim</div>' +
+              '<div class="big">Não entra no Hits</div>' +
+              '<div class="exact">Pela sua conta, a lista seria <strong>' + brl(c.lista) + "</strong> (" +
+                brl(preco) + " + " + brl(hitsFaixa) + " = " + brl(c.soma) + " ÷ " + divisor + " = " +
+                brl(c.listaSuaConta) + (real > 0 ? ", menos " + brl(real) + " de desconto de verdade" : "") +
+                "), mas a faixa de " + brl(hitsFaixa) + " só aceita lista de <strong>" + faixaTxt + "</strong>. " +
+                "Fora da faixa, o produto simplesmente não entra naquele desconto — e, com esse preço, não entra em nenhuma das três. " +
+                caminhoFaixa + "</div>" +
+            "</section>";
+
+          var detalhe =
+            '<section class="card section-gap" aria-label="A conta do Hits passo a passo">' +
+              "<h2>A conta, passo a passo</h2>" +
+              '<div class="detail-rows">' +
+                '<div class="drow"><span class="k">1 · Preço do produto na loja</span><span class="v">' + brl(preco) + "</span></div>" +
+                '<div class="drow"><span class="k">2 · + desconto da faixa do Hits</span><span class="v">' + brl(c.soma) +
+                  "<small>" + brl(preco) + " + " + brl(hitsFaixa) + "</small></span></div>" +
+                '<div class="drow"><span class="k">3 · ÷ ' + divisor + ' (desfaz a taxa de ' + taxaPctTxt + '%) = lista no Hits</span>' +
+                  '<span class="v">' + brl(c.listaSuaConta) +
+                  "<small>" + brl(c.soma) + " ÷ " + divisor + "</small></span></div>" +
+                (real > 0
+                  ? '<div class="drow"><span class="k">− desconto de verdade que você escolheu</span><span class="v">' + brl(c.lista) +
+                    "<small>" + brl(c.listaSuaConta) + " − " + brl(real) + "</small></span></div>"
+                  : "") +
+                '<div class="drow"><span class="k">4 · Lista − ' + taxaPctTxt + '% de taxa</span><span class="v">' + brl(c.depoisTaxa) +
+                  "<small>" + brl(c.lista) + " − " + brl(c.taxaValor) + " de taxa</small></span></div>" +
+                '<div class="drow"><span class="k">5 · − desconto da faixa = você recebe</span>' +
+                  '<span class="v ' + (c.diferenca >= 0 ? "pos" : "neg") + '">' + brl(c.recebe) +
+                  "<small>" + brl(c.depoisTaxa) + " − " + brl(hitsFaixa) + "</small></span></div>" +
+                '<div class="drow"><span class="k">Sobra depois do custo (' + brl(custo) + ')</span>' +
+                  '<span class="v ' + (c.sobra >= 0 ? "pos" : "neg") + '">' + brl(c.sobra) + "</span></div>" +
+              "</div>" +
+              (c.sobra < 0
+                ? '<p class="verdict bad">Mesmo recebendo o preço da loja, a sobra fica negativa: o custo de ' + brl(custo) +
+                  ' passa do que você recebe. O problema é preço/custo, não o Hits.</p>'
+                : real === 0
+                  ? '<p class="verdict good">Fecha a conta: depois da taxa e do desconto da faixa, volta pros ' + brl(preco) +
+                    ' da loja. Você entra na aba Hits sem perder nada por pedido — e ainda sobram ' + brl(c.sobra) + ' depois do custo.</p>'
+                  : '<p class="verdict neutral">Com ' + brl(real) + ' de desconto de verdade, o cliente paga ' + brl(c.clientePaga) +
+                    ' e você recebe ' + brl(c.recebe) + ' (' + brl(Math.abs(c.diferenca)) + ' a menos que o preço da loja). ' +
+                    'A vitrine precisa trazer volume pra compensar — veja a conta de volume abaixo.</p>') +
+              (!c.naFaixa
+                ? '<div class="alert"><strong>Fora da faixa — impossível entrar.</strong> A lista de ' + brl(c.lista) +
+                  ' não está entre ' + faixaTxt + ', então este produto não entra no Hits de ' + brl(hitsFaixa) +
+                  ' nem em nenhuma outra faixa com esse preço. ' + caminhoFaixa + "</div>"
+                : '<p class="verdict good">Lista dentro da faixa: ' + brl(c.lista) + ' está entre ' + faixaTxt +
+                  ', então entra no Hits de ' + brl(hitsFaixa) + ".</p>") +
+            "</section>";
+
+          els.resultadoHits.innerHTML = hero + detalhe;
+
+          // ---- 3 jeitos de listar, lado a lado ----
+          var soSomarRecebe = preco - taxa * hitsFaixa;
+          var estrat = [
+            { nome: "1 · Sua conta (receber o preço da loja)",
+              sub: "(" + brl(preco) + " + " + brl(hitsFaixa) + ") ÷ " + divisor + ". Depois da taxa e da faixa, volta o preço da loja.",
+              c: contaHits(preco, hitsFaixa, 0, taxa, custo), atual: real === 0 },
+            { nome: "2 · Só somar a faixa no preço do iFood",
+              sub: "Preço normal no iFood (" + brl(c.precoIfoodNormal) + ") + " + brl(hitsFaixa) +
+                ", sem dividir. O cliente paga o preço normal, mas você perde a taxa sobre a faixa.",
+              c: { lista: c.precoIfoodNormal + hitsFaixa, clientePaga: c.precoIfoodNormal,
+                   recebe: soSomarRecebe, sobra: soSomarRecebe - custo,
+                   sobraNormal: c.sobraNormal, diferenca: soSomarRecebe - preco,
+                   naFaixa: (c.precoIfoodNormal + hitsFaixa) >= FAIXAS[hitsFaixa][0] &&
+                            (c.precoIfoodNormal + hitsFaixa) <= FAIXAS[hitsFaixa][1] },
+              atual: false },
+            { nome: "3 · Sua conta com desconto de verdade",
+              sub: "Listar R$ 2,00 abaixo da sua conta. O cliente paga R$ 2,00 a menos e a vitrine converte mais.",
+              c: contaHits(preco, hitsFaixa, 2, taxa, custo), atual: Math.abs(real - 2) < 0.005 }
+          ];
+          els.hitsEstrategias.innerHTML = '<div class="strat-grid">' + estrat.map(function (e) {
+            var emp = pedidosPraEmpatar(e.c.sobraNormal, e.c.sobra);
+            return '<div class="strat' + (e.atual ? " atual" : "") + (!e.c.naFaixa ? " impossivel" : "") + '">' +
+              (e.atual ? '<span class="s-tag">Sua escolha acima</span>' : "") +
+              "<h4>" + e.nome + "</h4><p class=\"s-sub\">" + e.sub + "</p>" +
+              '<div class="detail-rows">' +
+                '<div class="drow"><span class="k">Lista no Hits</span><span class="v">' + brl(e.c.lista) + "</span></div>" +
+                '<div class="drow"><span class="k">Cliente paga</span><span class="v">' + brl(e.c.clientePaga) + "</span></div>" +
+                '<div class="drow"><span class="k">Você recebe</span><span class="v">' + brl(e.c.recebe) + "</span></div>" +
+                '<div class="drow"><span class="k">Sobra</span><span class="v ' + (e.c.sobra >= 0 ? "pos" : "neg") + '">' + brl(e.c.sobra) + "</span></div>" +
+                '<div class="drow"><span class="k">Diferença pro preço da loja</span>' +
+                  '<span class="v ' + (e.c.diferenca >= 0 ? "pos" : "neg") + '">' + sinal(e.c.diferenca) + "</span></div>" +
+                '<div class="drow"><span class="k">Pedidos a mais p/ empatar</span><span class="v">' +
+                  (emp == null ? "—" : emp < 0.001 ? "0%" : "+" + num(emp * 100, 1) + "%") + "</span></div>" +
+              "</div>" +
+              (!e.c.naFaixa
+                ? '<p class="verdict bad" style="font-size:0.92rem">Não entra: lista de ' + brl(e.c.lista) +
+                  " fora da faixa de " + faixaTxt + ". Impossível cadastrar assim no Hits de " + brl(hitsFaixa) + ".</p>"
+                : '<p class="verdict good" style="font-size:0.92rem">Entra: lista dentro da faixa de ' + faixaTxt + ".</p>") +
+              "</div>";
+          }).join("") + "</div>";
+
+          // ---- Volume ----
+          var pedidos = Math.max(0, ler(els.hitsPedidos) || 0);
+          var aumento = Math.max(0, ler(els.hitsAumento) || 0);
+          els.hitsVolume.innerHTML = !c.naFaixa
+            ? '<p class="verdict bad">Sem volume pra calcular: com lista de ' + brl(c.lista) +
+              " o produto não entra em nenhuma faixa do Hits (" +
+              "R$ 5 → R$ 15,00–24,99 · R$ 8 → R$ 25,00–39,99 · R$ 10 → R$ 40,00–60,00). " +
+              "Primeiro encaixe a lista numa faixa; aí a conta de volume aparece aqui.</p>"
+            : pedidos > 0
+              ? volumeHtml(pedidos, aumento, c.sobraNormal, c.sobra, "No Hits")
+              : '<p class="verdict neutral">Informe quantos pedidos por dia este produto faz hoje.</p>';
+
+          // ---- Recomendação ----
+          var recs = [];
+          if (!c.naFaixa) {
+            recs.push("<strong>Não entra em nenhuma faixa:</strong> a faixa é regra dura — a lista tem que estar dentro dela. " +
+              "Passou de R$ 24,99, não entra no de R$ 5; só no de R$ 8, listando no mínimo R$ 25,00.");
+            [5, 8, 10].forEach(function (f) {
+              var l = listasPorFaixa[f];
+              recs.push("<strong>Desconto de " + brl(f) + ":</strong> aceita lista de " + brl(FAIXAS[f][0]) +
+                " a " + brl(FAIXAS[f][1]) + "; a sua conta dá lista de " + brl(l) + " — " +
+                (l > FAIXAS[f][1]
+                  ? brl(l - FAIXAS[f][1]) + " acima do teto. Não entra."
+                  : brl(FAIXAS[f][0] - l) + " abaixo do mínimo. Não entra."));
+            });
+            recs.push("<strong>O caminho:</strong> " + caminhoFaixa +
+              " Ou ajuste o preço da loja até a conta cair dentro de uma faixa — os botões de faixa lá em cima destravam sozinhos quando encaixa.");
+          } else if (c.sobra < 0) {
+            recs.push("<strong>Antes do Hits, arrume preço/custo:</strong> mesmo recebendo os " + brl(preco) +
+              " da loja, a sobra é negativa com custo de " + brl(custo) + ". Vitrine em cima de prejuízo só vende mais prejuízo.");
+          } else {
+            recs.push("<strong>Cadastre pela sua conta:</strong> lista de " + brl(c.listaSuaConta) +
+              " — (" + brl(preco) + " + " + brl(hitsFaixa) + ") ÷ " + divisor + ". O cliente vê −" + brl(hitsFaixa) +
+              ", paga " + brl(c.listaSuaConta - hitsFaixa) + ", e você recebe os " + brl(preco) + " da loja, com sobra de " + brl(c.sobraNormal) + ".");
+            recs.push("<strong>Não é só somar a faixa:</strong> somar " + brl(hitsFaixa) + " no preço normal do iFood (" +
+              brl(c.precoIfoodNormal) + ") lista a " + brl(c.precoIfoodNormal + hitsFaixa) + " e você recebe só " + brl(soSomarRecebe) +
+              " — perde " + brl(taxa * hitsFaixa) + " por pedido, que é a taxa sobre a faixa. É a divisão por " + divisor + " que protege seu preço.");
+            recs.push("<strong>Desconto de verdade é o segundo passo:</strong> se a vitrine trouxer gente mas converter pouco, liste R$ 1 ou R$ 2 abaixo da sua conta. " +
+              "Cada R$ 1 abaixo é R$ 1 a menos pro cliente e " + brl(1 - taxa) + " a menos no seu líquido. " +
+              "Só não passe de " + brl(maxReal) + " abaixo: a lista cairia pra menos de " + brl(FAIXAS[hitsFaixa][0]) +
+              " e o produto sairia do Hits de " + brl(hitsFaixa) + ".");
+            if (sugerida != null && sugerida !== hitsFaixa) {
+              recs.push("<strong>Também entra em outra faixa:</strong> pra este preço da loja, a conta também encaixa na faixa de " + brl(sugerida) +
+                " (lista de " + brl(listasPorFaixa[sugerida]) + "). Toque nela acima pra comparar.");
+            }
+            recs.push("<strong>Regra de bolso:</strong> lista do Hits = (preço da loja + faixa) ÷ " + divisor +
+              ", e a lista tem que cair na faixa — R$ 5: R$ 15,00–24,99 · R$ 8: R$ 25,00–39,99 · R$ 10: R$ 40,00–60,00. " +
+              "Fora disso, não entra naquele desconto.");
+          }
+          els.hitsRec.innerHTML = '<ul class="rec-list"><li>' + recs.join("</li><li>") + "</li></ul>";
+
+          if (abaAtual === "hits") {
+            if (c.naFaixa) {
+              renderBarraGenerica("Lista no Hits", brl(c.lista),
+                "Você recebe", brl(c.recebe));
+            } else {
+              renderBarraGenerica("Hits", "Não entra em nenhuma faixa",
+                "Lista da conta", brl(c.lista));
+            }
+          }
+        }
+
+        /* Um campo de preço da loja pra cada produto do combo:
+           colocou que são 2, aparecem 2 campos; colocou 5, aparecem 5.
+           Cada produto pode ter seu preço (um R$ 18, outro R$ 15).
+           Os valores já colocados ficam guardados mesmo se a quantidade
+           diminuir e depois voltar a aumentar. Produto novo entra com o
+           preço do último, pra ajustar só o que for diferente. */
+        function sincronizarCamposLoja(unidades) {
+          while (campLojaValores.length < unidades) {
+            campLojaValores.push(campLojaValores.length
+              ? campLojaValores[campLojaValores.length - 1] : 18);
+          }
+          if (campLojaRenderizados === unidades) return;
+          campLojaRenderizados = unidades;
+          var html = "";
+          for (var i = 0; i < unidades; i++) {
+            html +=
+              '<div class="field">' +
+                '<label for="camp-loja-' + i + '">Produto ' + (i + 1) + " na loja</label>" +
+                '<div class="stepper">' +
+                  '<button type="button" class="step-btn" data-loja-idx="' + i + '" data-dir="-1" ' +
+                    'aria-label="Diminuir preço do produto ' + (i + 1) + ' na loja">−</button>' +
+                  '<div class="input-box"><span class="prefix">R$</span>' +
+                    '<input id="camp-loja-' + i + '" data-loja-idx="' + i + '" inputmode="decimal" ' +
+                    'autocomplete="off" value="' + num(Math.max(0, campLojaValores[i] || 0)) + '" /></div>' +
+                  '<button type="button" class="step-btn" data-loja-idx="' + i + '" data-dir="1" ' +
+                    'aria-label="Aumentar preço do produto ' + (i + 1) + ' na loja">+</button>' +
+                "</div>" +
+              "</div>";
+          }
+          els.campLojaCampos.innerHTML = html;
+        }
+
+        /* ================= CAMPANHA INTELIGENTE =================
+           Quem escolhe o cupom ou o preço final do cliente é o iFood
+           (cupom de 10% a 50%, "tudo por R$ 15", preço fixo...).
+           Isso NÃO muda o recebimento da loja. A conta da loja é
+           sempre: preço no iFood − taxa sobre esse preço − R$ 5 da
+           campanha. A comparação com a loja é pela SOMA dos preços de
+           cada produto (ex.: 18 + 15 = 33), e a média por produto é
+           essa soma dividida pela quantidade.
+           Exemplo: 54,90 − 27% (14,82) = 40,08 − 5 = 35,08 no pedido;
+           ÷ 2 produtos = 17,54 por produto em média (loja: 18 + 18).
+           Preço sugerido (caminho inverso): pra receber exatamente o
+           valor da loja, lista = (soma dos preços da loja + R$ 5 da
+           campanha) ÷ (1 − taxa). Produto de R$ 17 na loja, sozinho:
+           (17 + 5) ÷ 0,73 = 30,14. Dois produtos de R$ 17: somam
+           R$ 34 na loja, (34 + 5) ÷ 0,73 = 53,43 no iFood — depois da
+           taxa e dos R$ 5, voltam os R$ 34 (R$ 17 de cada produto). */
+
+        function renderCampSugerido(taxa, taxaValida, lojaTotal, lojaMedia, unidades,
+                                     fixoLoja, ticket, custo, lojaDescricao, todosIguais) {
+          campSugeridoExato = null; campSugerido90 = null;
+          if (!taxaValida || !(lojaTotal > 0)) {
+            els.campSugerido.innerHTML =
+              '<div class="sugerido-box"><h3>Preço sugerido pra receber o valor da loja</h3>' +
+              '<p class="sug-conta" style="margin:0">Preencha o preço de cada produto na loja ' +
+              "(por exemplo, <strong>R$ 17,00</strong> no produto que custa isso na loja) e confira a taxa " +
+              "na aba Calculadora. O preço pra cadastrar no iFood e receber esse valor aparece aqui.</p></div>";
+            return;
+          }
+          var divisor = 1 - taxa;
+          var bruto = (lojaTotal + fixoLoja) / divisor;
+          // Arredonda pra cima no centavo, pra nunca receber menos que a loja
+          var exato = Math.ceil(bruto * 100 - 1e-9) / 100;
+          var noventa = arredonda90(bruto);
+          if (noventa < exato) noventa = exato;
+          campSugeridoExato = exato; campSugerido90 = noventa;
+          var recebeExato = exato * divisor - fixoLoja;
+          var recebe90 = noventa * divisor - fixoLoja;
+          var taxaPctTxt = num(taxa * 100, taxa * 100 % 1 ? 1 : 0);
+
+          function opcao(rotulo, preco, recebe, tipo) {
+            var atual = ticket != null && Math.abs(ticket - preco) < 0.005;
+            return '<div class="sug-opcao' + (atual ? " atual" : "") + '">' +
+              '<span class="so-label">' + rotulo + "</span>" +
+              '<span class="so-preco">' + brl(preco) + "</span>" +
+              '<span class="so-detalhe">Você recebe <strong>' + brl(recebe) + "</strong> no pedido" +
+              (unidades > 1
+                ? " — <strong>" + brl(recebe / unidades) + "</strong> por produto" +
+                  (todosIguais ? "" : ", em média (cada um proporcional ao preço dele na loja)")
+                : "") +
+              ".<br />Sobra depois do custo (" + brl(custo) + "): <strong>" + brl(recebe - custo) + "</strong>.</span>" +
+              '<button type="button" data-usar-sugerido="' + tipo + '">' +
+              (atual ? "✓ É o preço que está no cálculo" : "Usar esse preço no cálculo") +
+              "</button></div>";
+          }
+
+          els.campSugerido.innerHTML =
+            '<div class="sugerido-box" aria-label="Preço sugerido pra receber o valor da loja">' +
+              "<h3>Preço sugerido pra receber o valor da loja</h3>" +
+              '<p class="sug-conta">Pra receber ' +
+              (unidades === 1
+                ? "os <strong>" + brl(lojaTotal) + "</strong> que o produto custa na loja"
+                : todosIguais
+                  ? "os <strong>" + brl(lojaMedia) + "</strong> de cada produto na loja " +
+                    "(<strong>" + brl(lojaTotal) + "</strong> no pedido)"
+                  : "o valor de cada produto na loja (<strong>" + lojaDescricao + "</strong>)") +
+              ", cadastre " + (unidades === 1 ? "o produto" : "o combo") + " no iFood por um destes preços. " +
+              "A conta: <strong>(" + brl(lojaTotal) + " da loja + " + brl(fixoLoja) + " da campanha) ÷ " +
+              num(divisor) + " = " + num(bruto, 4) + "</strong>. " +
+              "Conferindo: preço sugerido − " + taxaPctTxt + "% de taxa − " + brl(fixoLoja) +
+              " da campanha = o valor da loja de volta.</p>" +
+              '<div class="sug-opcoes">' +
+                opcao("Preço exato (no centavo)", exato, recebeExato, "exato") +
+                opcao("Arredondado pra cima, terminando em ,90", noventa, recebe90, "90") +
+              "</div>" +
+            "</div>";
+        }
+        function renderCampanha(taxa, taxaValida) {
+          var ticket = ler(els.campTicket);
+          var custo = ler(els.campCusto) || 0;
+          var fixoLoja = Math.max(0, ler(els.campDescontoLoja) || 0);
+          var unidadesBrutas = Math.round(ler(els.campUnidades) || 1);
+          var unidades = Math.min(20, Math.max(1, unidadesBrutas));
+          if (unidadesBrutas > 20) els.campUnidades.value = "20";
+          sincronizarCamposLoja(unidades);
+          var lojaValores = campLojaValores.slice(0, unidades).map(function (v) {
+            return Math.max(0, v || 0);
+          });
+          var lojaTotal = lojaValores.reduce(function (soma, v) { return soma + v; }, 0);
+          var lojaMedia = lojaTotal / unidades;
+          var temLoja = lojaTotal > 0;
+          var todosIguais = lojaValores.every(function (v) { return v === lojaValores[0]; });
+          var lojaDescricao = !temLoja ? ""
+            : unidades === 1 ? brl(lojaTotal)
+            : todosIguais ? unidades + " × " + brl(lojaValores[0]) + " = " + brl(lojaTotal)
+            : unidades <= 6
+              ? lojaValores.map(function (v) { return brl(v); }).join(" + ") + " = " + brl(lojaTotal)
+              : brl(lojaTotal) + " no total";
+          els.campLojaTotal.innerHTML = temLoja
+            ? "Na loja, " + (unidades === 1
+                ? "o produto custa <strong>" + brl(lojaTotal) + "</strong>."
+                : "os " + unidades + " produtos somam <strong>" + brl(lojaTotal) + "</strong>" +
+                  (todosIguais ? "" : " (" + lojaDescricao + ")") +
+                  " — média de <strong>" + brl(lojaMedia) + "</strong> por produto.")
+            : "Preencha o preço de cada produto na loja pra comparar com o que você recebe.";
+          var taxaPctTxt = taxaValida ? num(taxa * 100, taxa * 100 % 1 ? 1 : 0) : "27";
+
+          // Opção de preço sugerido: quanto cadastrar pra receber o valor
+          // da loja (ex.: produto de R$ 17,00 na loja). Aparece mesmo sem
+          // preço no iFood preenchido, porque é ela que sugere esse preço.
+          renderCampSugerido(taxa, taxaValida, lojaTotal, lojaMedia, unidades,
+                             fixoLoja, ticket, custo, lojaDescricao, todosIguais);
+
+          if (ticket == null || ticket <= 0 || !taxaValida) {
+            els.resultadoCamp.innerHTML =
+              '<section class="card section-gap"><div class="empty-state"><strong>Informe o preço do produto / combo no iFood</strong>' +
+              "E confira a taxa na aba Calculadora. A conta da campanha aparece aqui.</div></section>";
+            els.campDiluicao.innerHTML = ""; els.campVolume.innerHTML = ""; els.campRec.innerHTML = "";
+            if (abaAtual === "camp") renderBarraGenerica("Campanha Inteligente", "Informe o preço no iFood", "", "");
+            return;
+          }
+
+          var taxaValor = ticket * taxa;
+          var depoisTaxa = ticket - taxaValor;
+          var recebe = depoisTaxa - fixoLoja;              // no pedido
+          var recebeUnidade = recebe / unidades;           // por produto
+          var sobra = recebe - custo;                      // depois do custo, no pedido
+          var sobraUnidade = sobra / unidades;
+          var recebeNormal = depoisTaxa;                   // fora da campanha
+          var sobraNormal = recebeNormal - custo;
+          var difLojaTotal = temLoja ? recebe - lojaTotal : null;  // no pedido
+          var difLoja = temLoja ? recebeUnidade - lojaMedia : null; // por produto, em média
+          var pesoTicket = ticket > 0 ? fixoLoja / ticket * 100 : 0;
+          var empate = pedidosPraEmpatar(sobraNormal, sobra);
+
+          var hero =
+            '<section class="result-hero section-gap" aria-label="Resultado na Campanha Inteligente">' +
+              '<div class="label">' + (unidades === 1
+                ? "Você recebe pelo produto"
+                : "Você recebe por produto (média)") + "</div>" +
+              '<div class="big">' + brl(recebeUnidade) + "</div>" +
+              '<div class="exact">' + brl(ticket) + " − " + taxaPctTxt + "% (" + brl(taxaValor) + ") = " +
+                brl(depoisTaxa) + " − " + brl(fixoLoja) + " da campanha = " + brl(recebe) +
+                " no pedido ÷ " + unidades + (unidades === 1 ? " produto" : " produtos") +
+                " = " + brl(recebeUnidade) + (unidades === 1 ? "" : " por produto, em média") + "</div>" +
+              '<div class="hero-rows">' +
+                '<div class="hero-row"><span class="k">Você recebe no pedido</span><span class="v">' + brl(recebe) + "</span></div>" +
+                (temLoja
+                  ? '<div class="hero-row"><span class="k">' + (unidades === 1
+                      ? "Na loja, o produto custa"
+                      : "Na loja, os " + unidades + " produtos somam") + '</span><span class="v">' + brl(lojaTotal) +
+                    ' <small>(' + sinal(difLojaTotal) + " no pedido)</small></span></div>"
+                  : "") +
+                '<div class="hero-row"><span class="k">Sobra depois do custo (' + brl(custo) + ')</span><span class="v">' + brl(sobra) +
+                  ' <small>(' + brl(sobraUnidade) + " por produto)</small></span></div>" +
+                '<div class="hero-row"><span class="k">Você paga de campanha</span><span class="v">' + brl(fixoLoja) +
+                  ' <small>por pedido, e só</small></span></div>' +
+              "</div>" +
+            "</section>";
+
+          var veredito;
+          if (sobra < 0) {
+            veredito = '<p class="verdict bad">Mesmo pagando só ' + brl(fixoLoja) + ' de campanha, este pedido dá prejuízo de ' +
+              brl(Math.abs(sobra)) + ' depois do custo. O problema não é a campanha: é o preço/custo. ' +
+              'Suba o preço do combo ou revise o custo antes de entrar.</p>';
+          } else if (difLoja != null && difLoja >= 0) {
+            veredito = '<p class="verdict good">Sua conta está certa — e está ótima: você recebe ' + brl(recebe) +
+              ' no pedido, até mais que os ' + brl(lojaTotal) + ' que ' +
+              (unidades === 1 ? "o produto custa" : "os produtos somam") + ' na loja (' + lojaDescricao +
+              '), e ainda sobram ' + brl(sobra) +
+              ' por pedido depois do custo. O cliente fica feliz com o cupom que o iFood der, e de você só saem os ' +
+              brl(fixoLoja) + ' da campanha.</p>';
+          } else if (difLoja != null && difLoja >= -1) {
+            veredito = '<p class="verdict good">Sua conta está certa, e está ótima: você recebe ' + brl(recebe) +
+              ' no pedido contra ' + brl(lojaTotal) + ' na loja (' + lojaDescricao + ') — perde só ' +
+              brl(Math.abs(difLojaTotal)) + ' no pedido, ' + brl(Math.abs(difLoja)) +
+              ' por produto em média. Em troca, o cliente pode ganhar cupom de 50%, “tudo por R$ 15”, ' +
+              'o que o iFood escolher, e de você só descontam os ' + brl(fixoLoja) + ' da campanha. ' +
+              'E depois do custo ainda sobram ' + brl(sobra) + ' por pedido (' + brl(sobraUnidade) + ' por produto em média).</p>';
+          } else if (difLoja != null) {
+            veredito = '<p class="verdict neutral">A sobra é positiva (' + brl(sobra) + ' por pedido depois do custo), mas você recebe ' +
+              brl(recebe) + ' no pedido contra ' + brl(lojaTotal) + ' na loja (' + lojaDescricao + ') — ' +
+              brl(Math.abs(difLojaTotal)) + ' a menos no pedido, ' + brl(Math.abs(difLoja)) +
+              ' por produto em média. A campanha só vale se trouxer pedidos que não viriam, ou se você subir o preço do combo.</p>';
+          } else {
+            veredito = '<p class="verdict good">Você está ganhando dinheiro: sobram ' + brl(sobra) +
+              ' por pedido depois do custo, pagando só ' + brl(fixoLoja) + ' de campanha — ' +
+              'seja qual for o cupom que o iFood der pro cliente.</p>';
+          }
+
+          var detalhe =
+            '<section class="card section-gap" aria-label="A conta da Campanha Inteligente passo a passo">' +
+              "<h2>A conta, passo a passo — igual você fez</h2>" +
+              '<div class="detail-rows">' +
+                '<div class="drow"><span class="k">1 · Preço do produto / combo no iFood</span><span class="v">' + brl(ticket) + "</span></div>" +
+                '<div class="drow"><span class="k">2 · − taxa do iFood (' + taxaPctTxt + '%)</span><span class="v">' + brl(depoisTaxa) +
+                  "<small>" + brl(ticket) + " − " + brl(taxaValor) + " de taxa</small></span></div>" +
+                '<div class="drow"><span class="k">3 · − ' + brl(fixoLoja) + ' da Campanha Inteligente = você recebe</span>' +
+                  '<span class="v pos">' + brl(recebe) +
+                  "<small>" + brl(depoisTaxa) + " − " + brl(fixoLoja) + "</small></span></div>" +
+                '<div class="drow"><span class="k">4 · ÷ ' + unidades + (unidades === 1 ? " produto" : " produtos") +
+                  ' = você recebe por produto' + (unidades === 1 ? "" : ", em média") + '</span>' +
+                  '<span class="v">' + brl(recebeUnidade) +
+                  "<small>" + brl(recebe) + " ÷ " + unidades + "</small></span></div>" +
+                (temLoja
+                  ? '<div class="drow"><span class="k">Comparado à loja (' + lojaDescricao + ')</span>' +
+                    '<span class="v ' + (difLojaTotal >= 0 ? "pos" : "neg") + '">' + sinal(difLojaTotal) +
+                    "<small>no pedido · " + sinal(difLoja) + " por produto em média</small></span></div>" +
+                    (unidades > 1 && !todosIguais
+                      ? lojaValores.map(function (v, i) {
+                          var parte = recebe * v / lojaTotal;
+                          return '<div class="drow"><span class="k">Produto ' + (i + 1) + " — loja " + brl(v) +
+                            ' · parte proporcional do recebimento</span>' +
+                            '<span class="v ' + (parte - v >= 0 ? "pos" : "neg") + '">' + brl(parte) +
+                            "<small>" + sinal(parte - v) + " vs loja</small></span></div>";
+                        }).join("")
+                      : "")
+                  : "") +
+                '<div class="drow"><span class="k">5 · − custo total (' + brl(custo) + ') = sobra de verdade</span>' +
+                  '<span class="v ' + (sobra >= 0 ? "pos" : "neg") + '">' + brl(sobra) +
+                  "<small>" + brl(sobraUnidade) + " por produto</small></span></div>" +
+                '<div class="drow"><span class="k">Fora da campanha, você receberia</span><span class="v">' + brl(recebeNormal) +
+                  "<small>sobra " + brl(sobraNormal) + " · a campanha custa " + brl(fixoLoja) +
+                  " (" + num(pesoTicket, 1) + "% do ticket)</small></span></div>" +
+                (empate != null
+                  ? '<div class="drow"><span class="k">Pedidos a mais pra empatar com fora da campanha</span><span class="v">+' + num(empate * 100, 1) + "%</span></div>"
+                  : "") +
+              "</div>" + veredito +
+              '<p class="verdict neutral">Repare na diferença: ' + brl(recebe) + ' é o que você <strong>recebe</strong>; ' +
+              'a <strong>sobra</strong>, depois de tirar o custo de ' + brl(custo) + ', é ' + brl(sobra) + '.' +
+              (temLoja && unidades > 1 && !todosIguais
+                ? ' E como os produtos têm preços diferentes na loja, a parte de cada um acima foi dividida ' +
+                  '<strong>proporcionalmente ao preço dele na loja</strong> — no fim, o que importa é o total: ' +
+                  brl(recebe) + ' recebidos contra ' + brl(lojaTotal) + ' na loja.'
+                : "") + "</p>" +
+            "</section>";
+
+          els.resultadoCamp.innerHTML = hero + detalhe;
+
+          // ---- O que o iFood pode escolher pro cliente (não muda seu bolso) ----
+          var cenarios = [
+            { nome: "Sem cupom", cliente: ticket },
+            { nome: "Cupom de 10% (o iFood escolhe)", cliente: ticket * 0.90 },
+            { nome: "Cupom de 30% (o iFood escolhe)", cliente: ticket * 0.70 },
+            { nome: "Cupom de 50% (o iFood escolhe)", cliente: ticket * 0.50 }
+          ];
+          if (ticket > 15) cenarios.push({ nome: "“Tudo por R$ 15” (o iFood escolhe)", cliente: 15 });
+          if (ticket > 4.90) cenarios.push({ nome: "Preço fixo de R$ 4,90 (o iFood escolhe)", cliente: 4.90 });
+
+          els.campDiluicao.innerHTML = '<div class="detail-rows">' + cenarios.map(function (c) {
+            var descontoCliente = ticket - c.cliente;
+            var ifoodBanca = Math.max(0, descontoCliente - fixoLoja);
+            return '<div class="drow"><span class="k">' + c.nome + "</span>" +
+              '<span class="v">cliente paga ' + brl(c.cliente) +
+              "<small>" + (descontoCliente > 0
+                ? "desconto de " + brl(descontoCliente) + " · você paga " + brl(fixoLoja) +
+                  " · iFood banca " + brl(ifoodBanca)
+                : "sem desconto pro cliente") +
+              " · você recebe " + brl(recebe) + " (não muda)</small></span></div>";
+          }).join("") + "</div>" +
+            '<p class="verdict good">É isso: o cliente pode pagar bem menos — cupom de 50%, “tudo por R$ 15” — ' +
+            'e o seu recebimento continua ' + brl(recebe) + ' no pedido (' + brl(recebeUnidade) +
+            (unidades === 1 ? " pelo produto" : " por produto em média") + '), ' +
+            'porque de você só descontam os ' + brl(fixoLoja) + ' da campanha, além da taxa que já está na conta acima. ' +
+            'O desconto do cliente além dos seus ' + brl(fixoLoja) + ' quem banca é o iFood.</p>';
+
+          // ---- Volume ----
+          var pedidos = Math.max(0, ler(els.campPedidos) || 0);
+          var aumento = Math.max(0, ler(els.campAumento) || 0);
+          els.campVolume.innerHTML = pedidos > 0
+            ? volumeHtml(pedidos, aumento, sobraNormal, sobra, "Na campanha")
+            : '<p class="verdict neutral">Informe quantos pedidos por dia você faz hoje.</p>';
+
+          // ---- Recomendação ----
+          var recs = [];
+          if (sobra < 0) {
+            recs.push("<strong>Não entre com este preço/custo:</strong> a sobra já é negativa. Monte um combo com preço maior e custo controlado primeiro — a campanha amplifica o que já funciona, não conserta margem negativa.");
+          } else {
+            recs.push("<strong>Quem escolhe o cupom é o iFood, e tanto faz pra você:</strong> cupom de 10%, de 50% ou “tudo por R$ 15”, " +
+              "seu recebimento é sempre " + brl(ticket) + " − " + taxaPctTxt + "% − " + brl(fixoLoja) + " = " + brl(recebe) +
+              ". Cupom maior só deixa o cliente mais feliz e tende a vender mais, pelo mesmo custo de " + brl(fixoLoja) + " pra você.");
+            if (temLoja) {
+              recs.push(difLoja >= -1
+                ? "<strong>Comparado à loja, está ótimo:</strong> " + brl(recebe) + " no pedido contra " + brl(lojaTotal) +
+                  " na loja (" + lojaDescricao + ")" +
+                  (difLojaTotal < 0 ? " — só " + brl(Math.abs(difLojaTotal)) + " a menos no pedido" : "") +
+                  ". É praticamente vender pelo preço da loja, com a vitrine e o cupom do iFood trabalhando por você."
+                : "<strong>Comparado à loja, atenção:</strong> " + brl(recebe) + " no pedido contra " + brl(lojaTotal) +
+                  " na loja (" + lojaDescricao + ") — " + brl(Math.abs(difLojaTotal)) +
+                  " a menos. Suba o preço do combo no iFood até essa diferença ficar pequena, como no seu exemplo.");
+            }
+            if (temLoja && campSugeridoExato != null) {
+              recs.push("<strong>Preço sugerido pra receber o valor da loja:</strong> cadastre " +
+                (unidades === 1 ? "o produto" : "o combo") + " a <strong>" + brl(campSugeridoExato) + "</strong>" +
+                (campSugerido90 !== campSugeridoExato
+                  ? " (ou <strong>" + brl(campSugerido90) + "</strong> arredondado em ,90)"
+                  : "") +
+                " — (" + brl(lojaTotal) + " da loja + " + brl(fixoLoja) + " da campanha) ÷ " + num(1 - taxa) +
+                ". Aí, depois da taxa e dos " + brl(fixoLoja) + ", você recebe os " + brl(lojaTotal) +
+                " da loja" + (unidades > 1 && todosIguais ? " (" + brl(lojaMedia) + " de cada produto)" : "") +
+                ". É a opção logo abaixo dos preços da loja, com botão pra aplicar no cálculo.");
+            }
+            recs.push("<strong>Combo é o lugar certo pra campanha:</strong> os " + brl(fixoLoja) + " são por pedido, não por produto — " +
+              "aqui são só " + brl(fixoLoja / unidades) + " por produto e " + num(pesoTicket, 1) + "% do ticket. " +
+              "Num item solto e barato, os mesmos " + brl(fixoLoja) + " pesariam muito mais.");
+            if (empate != null) {
+              recs.push("<strong>Meta clara:</strong> contra vender fora da campanha, ela precisa trazer pelo menos +" + num(empate * 100, 1) +
+                "% de pedidos pra empatar o lucro. E pedido que só veio por causa do cupom é lucro novo: sobram " + brl(sobra) + " em cada um.");
+            }
+            recs.push("<strong>Hits + Campanha juntos:</strong> use o Hits nos itens de vitrine, com a conta (preço da loja + faixa) ÷ " + num(1 - taxa) + " pra receber o preço da loja, " +
+              "e a Campanha Inteligente nos combos, onde o iFood banca o cupom e de você só saem os " + brl(fixoLoja) + ". Cada um no produto certo.");
+          }
+          els.campRec.innerHTML = '<ul class="rec-list"><li>' + recs.join("</li><li>") + "</li></ul>";
+
+          if (abaAtual === "camp") {
+            renderBarraGenerica(unidades === 1 ? "Você recebe pelo produto" : "Você recebe por produto (média)",
+              brl(recebeUnidade),
+              unidades === 1 ? "Sobra pelo produto" : "Sobra por produto (média)", brl(sobraUnidade));
+          }
+        }
+
+        function renderBarraGenerica(k1, v1, k2, v2) {
+          els.bar.classList.toggle("empty", !k2);
+          els.bar.innerHTML =
+            '<span><span class="s-k">' + k1 + '</span><span class="s-v">' + v1 + "</span></span>" +
+            (k2 ? '<span class="s-right"><span class="s-k">' + k2 + '</span><span class="s-v">' + v2 + "</span></span>" : "");
+        }
+
         function renderFormula(taxaPct, taxaValida) {
           var t = taxaValida ? taxaPct : 27;
           var fator = num(1 - t / 100);
@@ -914,7 +2019,25 @@
               '<span class="math">custo ÷ ' + fator + "</span>, arredondado pra cima terminando em ,90.</li>" +
             "<li><strong>Folga pra desconto:</strong> como o desconto sai inteiro do seu líquido, " +
               "o teto sem prejuízo é a própria sobra. Pra manter uma margem mínima, o desconto seguro é " +
-              '<span class="math">(sobra − margem alvo × líquido) ÷ (1 − margem alvo)</span>.</li>';
+              '<span class="math">(sobra − margem alvo × líquido) ÷ (1 − margem alvo)</span>.</li>' +
+            "<li><strong>Hits:</strong> a lista pra cadastrar é " +
+              "<span class=\"math\">(preço da loja + faixa) ÷ " + fator + "</span>. " +
+              "Exemplo: (18 + 8) ÷ 0,73 = 35,61. O cliente paga <span class=\"math\">lista − faixa</span> " +
+              "e você recebe <span class=\"math\">lista − taxa sobre a lista − faixa</span> = o preço da loja. " +
+              "E a lista tem que cair na faixa: <strong>R$ 5 → R$ 15,00–24,99 · R$ 8 → R$ 25,00–39,99 · R$ 10 → R$ 40,00–60,00</strong>. " +
+              "Passou de R$ 24,99, não entra no de R$ 5 — só no de R$ 8, listando no mínimo R$ 25,00.</li>" +
+            "<li><strong>Campanha Inteligente:</strong> quem escolhe o cupom ou o preço do cliente é o iFood, " +
+              "e isso não muda seu recebimento: você recebe " +
+              "<span class=\"math\">preço no iFood − taxa sobre esse preço − R$ 5</span>. " +
+              "Exemplo: 54,90 − 27% = 40,08 − 5 = 35,08 no pedido; ÷ 2 produtos = 17,54 por produto em média. " +
+              "A comparação com a loja é pela soma dos preços de cada produto — um campo pra cada um, " +
+              "então um produto de R$ 18 e outro de R$ 15 somam R$ 33 na loja. " +
+              "Seja cupom de 50% ou \u201Ctudo por R$ 15\u201D, de você só saem os R$ 5; o resto do desconto quem banca é o iFood. " +
+              "E o <strong>preço sugerido pra receber o valor da loja</strong> é " +
+              "<span class=\"math\">(soma dos preços da loja + R$ 5) ÷ " + fator + "</span>: " +
+              "produto de R$ 17 na loja sugere (17 + 5) ÷ 0,73 = R$ 30,14 no iFood; " +
+              "dois de R$ 17 somam R$ 34 na loja e sugerem (34 + 5) ÷ 0,73 = R$ 53,43. " +
+              "Depois da taxa e dos R$ 5, volta exatamente o valor da loja.</li>";
         }
 
         function renderBarra(sugerido, liquido) {
@@ -941,12 +2064,14 @@
             var kind = btn.getAttribute("data-kind");
             var atualVal = ler(el) || 0;
             var passo;
-            if (kind === "percent") passo = 1;
+            if (kind === "percent" || kind === "int") passo = 1;
             else if (kind === "desconto" && descontoTipo === "pct") passo = 1;
             else passo = step;
             var novo = Math.max(0, Math.round((atualVal + dir * passo) * 100) / 100);
             if (el === els.taxa) novo = Math.min(99, novo);
-            escrever(el, novo);
+            if (kind === "int") novo = Math.round(novo);
+            if (kind === "int" || kind === "percent") el.value = num(novo, novo % 1 ? 1 : 0);
+            else escrever(el, novo);
             if (el === els.lista) listaManual = true;
             if (el === els.loja || el === els.custo || el === els.atual || el === els.taxa) limparExemplosAtivos();
             calcular();
@@ -955,17 +2080,65 @@
         });
 
         // Digitação (quem quiser) + formatar ao sair do campo
-        [els.loja, els.taxa, els.custo, els.atual, els.lista, els.desconto].forEach(function (el) {
+        [els.loja, els.taxa, els.custo, els.atual, els.lista, els.desconto,
+         els.hitsPreco, els.hitsCusto, els.hitsReal, els.hitsPedidos, els.hitsAumento,
+         els.campTicket, els.campCusto, els.campUnidades,
+         els.campDescontoLoja, els.campPedidos, els.campAumento].forEach(function (el) {
           el.addEventListener("input", function () {
             if (el === els.lista) listaManual = true;
-            if (el !== els.lista && el !== els.desconto) limparExemplosAtivos();
+            if (el === els.loja || el === els.taxa || el === els.custo || el === els.atual) limparExemplosAtivos();
             calcular();
           });
           el.addEventListener("blur", function () {
             var v = ler(el);
-            if (v != null) escrever(el, Math.max(0, v));
+            if (v != null) {
+              var semCasas = ["taxa", "hits-pedidos", "hits-aumento", "camp-unidades",
+                              "camp-pedidos", "camp-aumento"].indexOf(el.id) !== -1;
+              el.value = semCasas ? num(Math.max(0, Math.round(v)), 0) : num(Math.max(0, v));
+            }
             calcular();
           });
+        });
+
+        // Campos de preço da loja de cada produto do combo (criados conforme
+        // a quantidade, por isso os eventos são delegados ao contêiner)
+        els.campLojaCampos.addEventListener("click", function (e) {
+          if (!e.target.classList || !e.target.classList.contains("step-btn")) return;
+          var idx = parseInt(e.target.getAttribute("data-loja-idx"), 10);
+          var dir = parseFloat(e.target.getAttribute("data-dir"));
+          var novo = Math.max(0, Math.round(((campLojaValores[idx] || 0) + dir * step) * 100) / 100);
+          campLojaValores[idx] = novo;
+          var input = $("camp-loja-" + idx);
+          if (input) escrever(input, novo);
+          calcular();
+          pulsar();
+        });
+        els.campLojaCampos.addEventListener("input", function (e) {
+          if (!e.target.getAttribute || e.target.getAttribute("data-loja-idx") == null) return;
+          var idx = parseInt(e.target.getAttribute("data-loja-idx"), 10);
+          var v = parseValor(e.target.value);
+          campLojaValores[idx] = v == null ? 0 : Math.max(0, v);
+          calcular();
+        });
+        els.campLojaCampos.addEventListener("focusout", function (e) {
+          if (!e.target.getAttribute || e.target.getAttribute("data-loja-idx") == null) return;
+          var idx = parseInt(e.target.getAttribute("data-loja-idx"), 10);
+          var v = parseValor(e.target.value);
+          campLojaValores[idx] = v == null ? 0 : Math.max(0, v);
+          escrever(e.target, campLojaValores[idx]);
+          calcular();
+        });
+
+        // Preço sugerido da Campanha: usar o exato ou o arredondado em ,90
+        // como preço do produto/combo no iFood (pra receber o valor da loja)
+        els.campSugerido.addEventListener("click", function (e) {
+          var tipo = e.target.getAttribute && e.target.getAttribute("data-usar-sugerido");
+          if (!tipo) return;
+          var preco = tipo === "90" ? campSugerido90 : campSugeridoExato;
+          if (preco == null) return;
+          escrever(els.campTicket, preco);
+          calcular();
+          els.resultadoCamp.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         // Passo do + / −
@@ -1054,6 +2227,39 @@
         });
 
 
+        // Abas: Calculadora | Hits | Campanha Inteligente
+        document.querySelectorAll("[data-aba]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            abaAtual = btn.getAttribute("data-aba");
+            document.querySelectorAll("[data-aba]").forEach(function (b) {
+              b.setAttribute("aria-selected", b === btn ? "true" : "false");
+            });
+            ["calc", "hits", "camp"].forEach(function (a) {
+              $("panel-" + a).hidden = a !== abaAtual;
+            });
+            calcular();
+            document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        // Hits: faixa, desconto de verdade rápido, puxar preço da Calculadora
+        document.querySelectorAll("[data-faixa]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            hitsFaixa = parseFloat(btn.getAttribute("data-faixa"));
+            calcular();
+          });
+        });
+        document.querySelectorAll("[data-real]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            escrever(els.hitsReal, parseFloat(btn.getAttribute("data-real")));
+            calcular();
+          });
+        });
+        $("hits-usar-loja").addEventListener("click", function () {
+          var a = ler(els.loja);
+          if (a != null && a > 0) { escrever(els.hitsPreco, a); calcular(); }
+        });
+
         $("limpar").addEventListener("click", function () {
           els.loja.value = ""; els.custo.value = ""; els.atual.value = ""; els.lista.value = "";
           escrever(els.taxa, 27);
@@ -1064,7 +2270,9 @@
         });
 
         els.bar.addEventListener("click", function () {
-          $("resultados").scrollIntoView({ behavior: "smooth", block: "start" });
+          var alvo = abaAtual === "hits" ? els.resultadoHits
+            : abaAtual === "camp" ? els.resultadoCamp : $("resultados");
+          alvo.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         function pulsar() {
