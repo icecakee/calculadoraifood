@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Calculadora de preço iFood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0908;
+        --panel: #171310;
+        --panel-2: #201a15;
+        --inset: #0d0b09;
+        --line: #382c20;
+        --text: #fff6ec;
+        --muted: #cdb9a4;
+        --faint: #9a8772;
+        --orange: #ff7a00;
+        --orange-2: #ffa03d;
+        --orange-soft: rgba(255, 122, 0, 0.14);
+        --green: #4ade80;
+        --red: #f87171;
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(255, 122, 0, 0.22), transparent 60%),
+          radial-gradient(700px 420px at -10% 30%, rgba(255, 122, 0, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, input:focus-visible {
+        outline: 3px solid var(--orange-2);
+        outline-offset: 2px;
+      }
+
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 22px 16px 8px; }
+
+      /* ---------- Cabeçalho ---------- */
+      .kicker {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--orange-2); font-weight: 800; font-size: 0.82rem;
+        letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      .kicker svg { width: 18px; height: 18px; }
+      h1 {
+        margin: 8px 0 6px; font-size: clamp(1.9rem, 6vw, 3rem);
+        font-weight: 900; line-height: 1.05; letter-spacing: -0.01em;
+      }
+      h1 .hl { color: var(--orange); }
+      .sub { margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.45; max-width: 34rem; }
+
+      /* ---------- Exemplos ---------- */
+      .examples { display: grid; margin: 22px 0 26px; }
+      .example-btn {
+        display: flex; align-items: center; gap: 14px; text-align: left;
+        min-height: 76px; padding: 16px 18px; border-radius: var(--radius);
+        background: var(--panel); color: var(--text);
+        border: 2px solid var(--line);
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      }
+      .example-btn:active { transform: scale(0.99); }
+      .example-btn .tag {
+        flex: none; width: 46px; height: 46px; border-radius: 14px;
+        display: grid; place-items: center;
+        background: var(--orange-soft); color: var(--orange-2);
+      }
+      .example-btn .tag svg { width: 24px; height: 24px; }
+      .example-btn strong { display: block; font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+      .example-btn span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+      .example-btn.active { border-color: var(--orange); background: linear-gradient(180deg, rgba(255,122,0,0.16), rgba(255,122,0,0.05)), var(--panel); }
+      .example-btn.active .tag { background: var(--orange); color: #1a0e00; }
+
+      /* ---------- Grade principal ---------- */
+      .grid { display: grid; gap: 18px; align-items: start; }
+      @media (min-width: 860px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+        .results-col { position: sticky; top: 18px; }
+      }
+      .card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px;
+      }
+      .card + .card { margin-top: 18px; }
+      .card h2 {
+        margin: 0 0 4px; font-size: 1.25rem; font-weight: 900;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .card h2 .num {
+        flex: none; width: 30px; height: 30px; border-radius: 10px;
+        display: grid; place-items: center; font-size: 0.95rem;
+        background: var(--orange); color: #1a0e00;
+      }
+      .card .hint { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+
+      /* ---------- Campos ---------- */
+      .step-picker {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin-bottom: 18px; color: var(--muted); font-size: 0.92rem; font-weight: 600;
+      }
+      .segmented {
+        display: inline-flex; background: var(--inset); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px; gap: 4px;
+      }
+      .segmented button {
+        min-height: 44px; min-width: 64px; padding: 8px 16px; border: 0; border-radius: 999px;
+        background: transparent; color: var(--muted); font-weight: 800; font-size: 0.98rem;
+      }
+      .segmented button[aria-pressed="true"] { background: var(--orange); color: #1a0e00; }
+
+      .field { margin-bottom: 18px; }
+      .field:last-child { margin-bottom: 0; }
+      .field label {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+        font-weight: 800; font-size: 1.02rem; margin-bottom: 8px;
+      }
+      .field label .opt { color: var(--faint); font-weight: 600; font-size: 0.85rem; }
+      .stepper { display: grid; grid-template-columns: 60px 1fr 60px; gap: 10px; }
+      .step-btn {
+        min-height: 62px; border-radius: 16px; border: 2px solid var(--line);
+        background: var(--panel-2); color: var(--orange-2);
+        font-size: 1.7rem; font-weight: 900; line-height: 1;
+        display: grid; place-items: center; user-select: none;
+        transition: background 0.12s ease, transform 0.08s ease;
+      }
+      .step-btn:active { background: var(--orange); color: #1a0e00; transform: scale(0.96); }
+      .input-box {
+        position: relative; display: flex; align-items: center;
+        background: var(--inset); border: 2px solid var(--line); border-radius: 16px;
+        min-height: 62px; padding: 0 16px; gap: 8px;
+      }
+      .input-box:focus-within { border-color: var(--orange); }
+      .input-box .prefix { color: var(--orange-2); font-weight: 900; font-size: 1.05rem; flex: none; }
+      .input-box input {
+        width: 100%; min-width: 0; background: transparent; border: 0; color: var(--text);
+        font-size: 1.45rem; font-weight: 800; text-align: right;
+        font-variant-numeric: tabular-nums; padding: 10px 0;
+      }
+      .input-box input::placeholder { color: #5d4c3a; }
+      .input-box input:focus { outline: none; }
+      .field .note { margin: 7px 2px 0; color: var(--faint); font-size: 0.88rem; }
+
+      .clear-btn {
+        width: 100%; min-height: 56px; margin-top: 6px; border-radius: 16px;
+        background: transparent; border: 2px solid var(--line); color: var(--muted);
+        font-weight: 800; font-size: 1rem;
+      }
+      .clear-btn:active { border-color: var(--orange); color: var(--orange-2); }
+
+      /* ---------- Resultado principal ---------- */
+      .result-hero {
+        border-radius: var(--radius); padding: 22px 20px;
+        background: linear-gradient(150deg, #ff8a00, #f06400);
+        color: #1d0f00; border: 0;
+        box-shadow: 0 18px 40px rgba(255, 110, 0, 0.25);
+      }
+      .result-hero .label {
+        font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.82rem;
+        color: rgba(29, 15, 0, 0.72);
+      }
+      .result-hero .big {
+        font-size: clamp(2.9rem, 11vw, 4.2rem); font-weight: 900; line-height: 1.02;
+        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 4px 0 2px;
+      }
+      .result-hero .exact { font-weight: 700; color: rgba(29, 15, 0, 0.78); font-size: 0.98rem; }
+      .hero-rows { margin-top: 16px; border-top: 2px solid rgba(29, 15, 0, 0.18); padding-top: 14px; display: grid; gap: 10px; }
+      .hero-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+      .hero-row .k { font-weight: 700; color: rgba(29, 15, 0, 0.8); }
+      .hero-row .v { font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .hero-row .v small { font-size: 0.9rem; font-weight: 800; }
+      @keyframes pop { 0% { transform: scale(1.035); } 100% { transform: scale(1); } }
+      .pop { animation: pop 0.22s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        .pop { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      .empty-state {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 26px 20px; text-align: center; color: var(--muted); line-height: 1.5;
+      }
+      .empty-state strong { color: var(--text); display: block; font-size: 1.1rem; margin-bottom: 4px; }
+
+      /* ---------- Linhas de detalhe ---------- */
+      .detail-rows { display: grid; gap: 0; }
+      .drow {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+        padding: 11px 0; border-bottom: 1px solid rgba(56, 44, 32, 0.65);
+      }
+      .drow:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .drow:first-child { padding-top: 2px; }
+      .drow .k { color: var(--muted); font-weight: 600; line-height: 1.35; }
+      .drow .v { font-weight: 900; font-size: 1.18rem; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+      .drow .v small { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+      .pos { color: var(--green) !important; }
+      .neg { color: var(--red) !important; }
+      .verdict { margin: 12px 0 0; font-weight: 700; line-height: 1.45; }
+      .verdict.good { color: var(--green); }
+      .verdict.bad { color: var(--red); }
+      .verdict.neutral { color: var(--muted); }
+
+      /* ---------- Promoção ---------- */
+      .promo { margin-top: 18px; }
+      .promo-grid { display: grid; gap: 22px; }
+      @media (min-width: 860px) { .promo-grid { grid-template-columns: 1fr 1fr; } }
+      .quick-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+      .quick-btn {
+        min-height: 52px; padding: 10px 18px; border-radius: 999px;
+        border: 2px solid var(--line); background: var(--panel-2); color: var(--text);
+        font-weight: 800; font-size: 0.98rem;
+      }
+      .quick-btn:active { border-color: var(--orange); }
+      .quick-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+      .quick-btn.hot { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-2); }
+      .toggle-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+      .toggle-row .tlabel { font-weight: 800; }
+
+      /* ---------- Análise técnica ---------- */
+      .analysis { margin-top: 18px; }
+      .badge {
+        display: inline-block; padding: 5px 12px; border-radius: 999px;
+        font-weight: 900; font-size: 0.88rem; letter-spacing: 0.02em;
+        border: 2px solid currentColor; vertical-align: middle;
+      }
+      .badge.folgada { color: var(--green); }
+      .badge.ok { color: var(--orange-2); }
+      .badge.apertada { color: #fbbf24; }
+      .badge.prejuizo { color: var(--red); }
+      .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+      @media (min-width: 860px) { .tech-grid { grid-template-columns: repeat(3, 1fr); } }
+      .tech-cell {
+        background: var(--inset); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .tech-cell .tk { display: block; color: var(--faint); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; }
+      .tech-cell .tv { display: block; font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.15; }
+      .tech-cell .td { display: block; color: var(--muted); font-size: 0.86rem; line-height: 1.35; margin-top: 3px; }
+      .analysis h3 { margin: 22px 0 6px; font-size: 1.08rem; font-weight: 900; }
+      .scenario {
+        display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+        padding: 13px 0; border-bottom: 1px solid rgba(56, 44, 32, 0.65);
+      }
+      .scenario:last-child { border-bottom: 0; }
+      .scenario .s-name { font-weight: 900; line-height: 1.3; }
+      .scenario .s-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.45; grid-column: 1; }
+      .scenario .s-nums { text-align: right; font-variant-numeric: tabular-nums; grid-row: 1 / span 2; }
+      .scenario .s-nums .pay { display: block; font-weight: 900; font-size: 1.15rem; white-space: nowrap; }
+      .scenario .s-nums .left { display: block; font-weight: 800; font-size: 0.92rem; white-space: nowrap; margin-top: 2px; }
+      .rec-list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+      .rec-list li { line-height: 1.55; color: var(--muted); padding-left: 22px; position: relative; }
+      .rec-list li::before {
+        content: ""; position: absolute; left: 2px; top: 0.52em;
+        width: 9px; height: 9px; border-radius: 3px; background: var(--orange);
+      }
+      .rec-list strong { color: var(--text); }
+      .analysis .fine-print { color: var(--faint); font-size: 0.88rem; line-height: 1.5; margin: 16px 0 0; }
+
+      /* ---------- Fórmula ---------- */
+      .formula { margin-top: 18px; }
+      .formula ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+      .formula li { line-height: 1.55; color: var(--muted); padding-left: 22px; position: relative; }
+      .formula li::before {
+        content: ""; position: absolute; left: 2px; top: 0.52em;
+        width: 9px; height: 9px; border-radius: 3px; background: var(--orange);
+      }
+      .formula strong { color: var(--text); }
+      .formula .math {
+        display: inline-block; background: var(--inset); border: 1px solid var(--line);
+        border-radius: 10px; padding: 2px 10px; color: var(--orange-2);
+        font-weight: 800; font-variant-numeric: tabular-nums; margin: 2px 0;
+      }
+
+      footer { color: var(--faint); font-size: 0.88rem; text-align: center; padding: 26px 10px 6px; line-height: 1.5; }
+
+      /* ---------- Barra fixa de resumo ---------- */
+      .summary-bar {
+        position: fixed; left: 12px; right: 12px; z-index: 20;
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        max-width: 760px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        min-height: 68px; padding: 12px 20px; border-radius: 999px;
+        background: rgba(23, 16, 10, 0.94); border: 2px solid var(--orange);
+        color: var(--text); text-align: left;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+      }
+      .summary-bar .s-k { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-2); }
+      .summary-bar .s-v { display: block; font-size: 1.3rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .summary-bar .s-right { text-align: right; }
+      .summary-bar .s-right .s-v { color: var(--green); }
+      .summary-bar.empty .s-v { font-size: 1.05rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="kicker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+          <line x1="8.5" y1="6.5" x2="15.5" y2="6.5" />
+          <circle cx="8.7" cy="11" r="0.6" fill="currentColor" /><circle cx="12" cy="11" r="0.6" fill="currentColor" /><circle cx="15.3" cy="11" r="0.6" fill="currentColor" />
+          <circle cx="8.7" cy="14.8" r="0.6" fill="currentColor" /><circle cx="12" cy="14.8" r="0.6" fill="currentColor" /><circle cx="15.3" cy="14.8" r="0.6" fill="currentColor" />
+          <line x1="8.7" y1="18.4" x2="15.3" y2="18.4" />
+        </svg>
+        Calculadora de preço · iFood
+      </span>
+      <h1>Quanto cobrar <span class="hl">no iFood?</span></h1>
+      <p class="sub">
+        Toque em <strong>Calcular produto</strong> ou ajuste os valores com os botões <strong>+</strong> e <strong>−</strong>.
+        A conta aparece na hora, sem precisar digitar quase nada.
+      </p>
+
+      <!-- Calcular produto -->
+      <div class="examples" role="group" aria-label="Calcular produto">
+        <button type="button" class="example-btn" id="ex-fatia">
+          <span class="tag" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" /><line x1="8.5" y1="6.5" x2="15.5" y2="6.5" /><circle cx="8.7" cy="11" r="0.6" fill="currentColor" /><circle cx="12" cy="11" r="0.6" fill="currentColor" /><circle cx="15.3" cy="11" r="0.6" fill="currentColor" /><circle cx="8.7" cy="14.8" r="0.6" fill="currentColor" /><circle cx="12" cy="14.8" r="0.6" fill="currentColor" /><circle cx="15.3" cy="14.8" r="0.6" fill="currentColor" /><line x1="8.7" y1="18.4" x2="15.3" y2="18.4" /></svg>
+          </span>
+          <span>
+            <strong>Calcular produto</strong>
+            <span>Descobre o preço pra pôr no iFood</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="grid">
+        <!-- Entradas -->
+        <section class="card" aria-labelledby="titulo-numeros">
+          <h2 id="titulo-numeros"><span class="num">1</span> Seus números</h2>
+          <p class="hint">Use os botões grandes pra ajustar. Só o preço da loja é obrigatório.</p>
+
+          <div class="step-picker">
+            <span id="step-label">Cada toque no + / − muda:</span>
+            <span class="segmented" role="group" aria-labelledby="step-label">
+              <button type="button" data-step="0.10" aria-pressed="false">R$ 0,10</button>
+              <button type="button" data-step="1" aria-pressed="true">R$ 1,00</button>
+              <button type="button" data-step="5" aria-pressed="false">R$ 5,00</button>
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="loja">Preço na loja</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-target="loja" data-dir="-1" aria-label="Diminuir preço na loja">−</button>
+              <div class="input-box"><span class="prefix">R$</span><input id="loja" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+              <button type="button" class="step-btn" data-target="loja" data-dir="1" aria-label="Aumentar preço na loja">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="taxa">Taxa do iFood</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-target="taxa" data-dir="-1" data-kind="percent" aria-label="Diminuir taxa do iFood">−</button>
+              <div class="input-box"><input id="taxa" inputmode="decimal" autocomplete="off" placeholder="27" /><span class="prefix">%</span></div>
+              <button type="button" class="step-btn" data-target="taxa" data-dir="1" data-kind="percent" aria-label="Aumentar taxa do iFood">+</button>
+            </div>
+            <p class="note">Padrão: 27%. Mude se o seu contrato for outro.</p>
+          </div>
+
+          <div class="field">
+            <label for="custo">Custo do produto <span class="opt">opcional</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-target="custo" data-dir="-1" aria-label="Diminuir custo do produto">−</button>
+              <div class="input-box"><span class="prefix">R$</span><input id="custo" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+              <button type="button" class="step-btn" data-target="custo" data-dir="1" aria-label="Aumentar custo do produto">+</button>
+            </div>
+            <p class="note">Preenchendo, a calculadora mostra sua margem.</p>
+          </div>
+
+          <div class="field">
+            <label for="atual">Preço atual no iFood <span class="opt">opcional</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-target="atual" data-dir="-1" aria-label="Diminuir preço atual no iFood">−</button>
+              <div class="input-box"><span class="prefix">R$</span><input id="atual" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+              <button type="button" class="step-btn" data-target="atual" data-dir="1" aria-label="Aumentar preço atual no iFood">+</button>
+            </div>
+            <p class="note">Preenchendo, ela compara com o preço da loja.</p>
+          </div>
+
+          <button type="button" class="clear-btn" id="limpar">Limpar tudo e recomeçar</button>
+        </section>
+
+        <!-- Resultados -->
+        <div class="results-col" id="resultados">
+          <div id="resultado-principal" aria-live="polite"></div>
+          <div id="resultado-detalhes"></div>
+        </div>
+      </div>
+
+      <!-- Promoção -->
+      <section class="card promo" aria-labelledby="titulo-promo">
+        <h2 id="titulo-promo"><span class="num">2</span> Simulador de promoção</h2>
+        <p class="hint">
+          Pra testar desconto tipo o do Hits: você põe um preço de lista, dá o desconto,
+          e vê quanto o cliente paga e quanto sobra pra loja depois da taxa e do desconto.
+        </p>
+        <div class="promo-grid">
+          <div>
+            <div class="field">
+              <label for="lista">Preço de lista no iFood</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="lista" data-dir="-1" aria-label="Diminuir preço de lista">−</button>
+                <div class="input-box"><span class="prefix">R$</span><input id="lista" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+                <button type="button" class="step-btn" data-target="lista" data-dir="1" aria-label="Aumentar preço de lista">+</button>
+              </div>
+              <div class="quick-row">
+                <button type="button" class="quick-btn" id="usar-sugerido">Usar o preço sugerido</button>
+                <button type="button" class="quick-btn" id="usar-atual">Usar o preço atual</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="toggle-row">
+                <span class="tlabel" id="tipo-label">Desconto em:</span>
+                <span class="segmented" role="group" aria-labelledby="tipo-label">
+                  <button type="button" id="tipo-fixo" aria-pressed="true">R$ fixo</button>
+                  <button type="button" id="tipo-pct" aria-pressed="false">% </button>
+                </span>
+              </div>
+              <label for="desconto" id="desconto-label">Valor do desconto</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-target="desconto" data-dir="-1" data-kind="desconto" aria-label="Diminuir desconto">−</button>
+                <div class="input-box"><span class="prefix" id="desconto-prefix">R$</span><input id="desconto" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+                <button type="button" class="step-btn" data-target="desconto" data-dir="1" data-kind="desconto" aria-label="Aumentar desconto">+</button>
+              </div>
+              <div class="quick-row">
+                <button type="button" class="quick-btn hot" id="hits">Desconto de R$ 5,00 (tipo Hits)</button>
+                <button type="button" class="quick-btn" id="sem-desconto">Sem desconto</button>
+              </div>
+            </div>
+          </div>
+          <div id="resultado-promo" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Análise técnica e sugestões -->
+      <section class="card analysis" aria-labelledby="titulo-analise">
+        <h2 id="titulo-analise"><span class="num">3</span> Análise técnica: o que fazer com a sobra</h2>
+        <p class="hint">
+          Aqui a margem é destrinchada: quanto de folga você tem pra desconto, combo e
+          campanha sem comer o lucro — e até onde dá pra ir mantendo a margem que você quer.
+        </p>
+        <div class="toggle-row">
+          <span class="tlabel" id="alvo-label">Margem mínima que quero manter:</span>
+          <span class="segmented" role="group" aria-labelledby="alvo-label">
+            <button type="button" data-alvo="0.10" aria-pressed="false">10%</button>
+            <button type="button" data-alvo="0.20" aria-pressed="true">20%</button>
+            <button type="button" data-alvo="0.30" aria-pressed="false">30%</button>
+          </span>
+        </div>
+        <div id="resultado-analise" aria-live="polite"></div>
+      </section>
+
+      <!-- Fórmula -->
+      <section class="card formula" aria-labelledby="titulo-formula">
+        <h2 id="titulo-formula"><span class="num">4</span> A conta, em linguagem simples</h2>
+        <p class="hint">Nada de mistério: é só desfazer a taxa.</p>
+        <ul id="formula-lista"></ul>
+      </section>
+
+      <footer>Calculadora de precificação iFood</footer>
+    </main>
+
+    <button type="button" class="summary-bar" id="summary-bar" aria-label="Ver o resultado completo"></button>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var $ = function (id) { return document.getElementById(id); };
+        var els = {
+          loja: $("loja"), taxa: $("taxa"), custo: $("custo"), atual: $("atual"),
+          lista: $("lista"), desconto: $("desconto"),
+          principal: $("resultado-principal"), detalhes: $("resultado-detalhes"),
+          promo: $("resultado-promo"), formula: $("formula-lista"),
+          analise: $("resultado-analise"),
+          bar: $("summary-bar"),
+          usarSugerido: $("usar-sugerido"), usarAtual: $("usar-atual"),
+          tipoFixo: $("tipo-fixo"), tipoPct: $("tipo-pct"),
+          descontoPrefix: $("desconto-prefix"), descontoLabel: $("desconto-label")
+        };
+
+        var step = 1;               // quanto cada toque no + / − muda (R$)
+        var descontoTipo = "fixo";  // "fixo" (R$) ou "pct" (%)
+        var listaManual = false;    // true quando a pessoa mexe no preço de lista
+        var ultimoSugerido = null;
+        var margemAlvo = 0.20;      // margem mínima (%) que a pessoa quer manter
+
+        var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+        function brl(v) { return fmt.format(v); }
+        function num(v, casas) {
+          return v.toLocaleString("pt-BR", {
+            minimumFractionDigits: casas == null ? 2 : casas,
+            maximumFractionDigits: casas == null ? 2 : casas
+          });
+        }
+        function sinal(v) { return (v > 0 ? "+ " : v < 0 ? "− " : "") + brl(Math.abs(v)); }
+
+        // Aceita "19,90", "19.90", "1.020,00", "R$ 17"
+        function parseValor(texto) {
+          if (texto == null) return null;
+          var t = String(texto).replace(/[R$\s%]/g, "");
+          if (!t) return null;
+          if (t.indexOf(",") !== -1) t = t.replace(/\./g, "").replace(",", ".");
+          var v = parseFloat(t);
+          return isNaN(v) ? null : v;
+        }
+        function ler(el) { return parseValor(el.value); }
+        function escrever(el, v) { el.value = v == null ? "" : num(v); }
+
+        // Arredonda pra cima até terminar em ,90 (27,26 -> 27,90; 27,90 -> 27,90)
+        function arredonda90(v) {
+          return Math.ceil(v - 0.9 - 1e-9) + 0.9;
+        }
+
+        function limparExemplosAtivos() {
+          $("ex-fatia").classList.remove("active");
+        }
+
+
+        function calcular() {
+          var loja = ler(els.loja);
+          var taxaPct = ler(els.taxa);
+          var custo = ler(els.custo);
+          var atual = ler(els.atual);
+          var taxa = taxaPct == null ? null : taxaPct / 100;
+          var taxaValida = taxa != null && taxa >= 0 && taxa < 1;
+
+          var sugerido = null, exato = null, liquidoSugerido = null;
+          if (loja != null && loja > 0 && taxaValida) {
+            exato = loja / (1 - taxa);
+            sugerido = arredonda90(exato);
+            liquidoSugerido = sugerido * (1 - taxa);
+          }
+          ultimoSugerido = sugerido;
+
+          // Preço de lista da promoção acompanha o sugerido até a pessoa mexer nele
+          if (!listaManual && sugerido != null) escrever(els.lista, sugerido);
+
+          renderPrincipal(loja, taxaPct, taxaValida, exato, sugerido, liquidoSugerido);
+          renderDetalhes(loja, taxa, taxaValida, atual, custo, sugerido, liquidoSugerido);
+          renderPromo(loja, taxa, taxaValida, custo);
+          renderAnalise(taxa, taxaValida, atual, custo, sugerido);
+          renderFormula(taxaPct, taxaValida);
+          renderBarra(sugerido, liquidoSugerido);
+
+          els.usarSugerido.disabled = sugerido == null;
+          els.usarAtual.disabled = !(atual != null && atual > 0);
+        }
+
+        function renderPrincipal(loja, taxaPct, taxaValida, exato, sugerido, liquido) {
+          if (loja == null || loja <= 0) {
+            els.principal.innerHTML =
+              '<div class="empty-state"><strong>Comece pelo preço da loja</strong>' +
+              "Toque em Calcular produto aqui em cima ou ajuste o preço da loja com os botões + e −. " +
+              "O preço sugerido pro iFood aparece aqui.</div>";
+            return;
+          }
+          if (!taxaValida) {
+            els.principal.innerHTML =
+              '<div class="empty-state"><strong>Confira a taxa do iFood</strong>' +
+              "Ela precisa ficar entre 0% e 99%. O padrão é 27%.</div>";
+            return;
+          }
+          var taxaRetida = sugerido - liquido;
+          var diferenca = liquido - loja;
+          els.principal.innerHTML =
+            '<section class="result-hero" aria-label="Preço sugerido no iFood">' +
+              '<div class="label">Preço sugerido no iFood</div>' +
+              '<div class="big" id="big-sugerido">' + brl(sugerido) + "</div>" +
+              '<div class="exact">Conta exata: ' + brl(loja) + " ÷ " + num(1 - taxaPct / 100) +
+                " = " + brl(exato) + " → arredondado pra cima, terminando em ,90.</div>" +
+              '<div class="hero-rows">' +
+                '<div class="hero-row"><span class="k">Você recebe líquido</span>' +
+                  '<span class="v">' + brl(liquido) + "</span></div>" +
+                '<div class="hero-row"><span class="k">iFood fica com (' + num(taxaPct, taxaPct % 1 ? 1 : 0) + '%)</span>' +
+                  '<span class="v">' + brl(taxaRetida) + "</span></div>" +
+                '<div class="hero-row"><span class="k">Comparado ao preço da loja</span>' +
+                  '<span class="v">' + sinal(diferenca) + "</span></div>" +
+              "</div>" +
+            "</section>";
+        }
+
+        function margemHtml(liquido, custo) {
+          var margem = liquido - custo;
+          var pct = liquido > 0 ? (margem / liquido) * 100 : null;
+          return { margem: margem, pct: pct };
+        }
+
+        function renderDetalhes(loja, taxa, taxaValida, atual, custo, sugerido, liquidoSugerido) {
+          var html = "";
+          var temAtual = atual != null && atual > 0 && taxaValida;
+          var temCusto = custo != null && custo >= 0 && sugerido != null;
+
+          if (temAtual) {
+            var liquidoAtual = atual * (1 - taxa);
+            var dif = loja != null && loja > 0 ? liquidoAtual - loja : null;
+            html +=
+              '<section class="card" aria-label="Preço atual no iFood">' +
+                "<h2>Preço atual no iFood: " + brl(atual) + "</h2>" +
+                '<div class="detail-rows">' +
+                  '<div class="drow"><span class="k">Você recebe líquido</span><span class="v">' + brl(liquidoAtual) + "</span></div>" +
+                  '<div class="drow"><span class="k">iFood fica com</span><span class="v">' + brl(atual - liquidoAtual) + "</span></div>";
+            if (dif != null) {
+              html +=
+                '<div class="drow"><span class="k">Diferença pro preço da loja (' + brl(loja) + ')</span>' +
+                '<span class="v ' + (dif >= 0 ? "pos" : "neg") + '">' + sinal(dif) + "</span></div>";
+            }
+            if (temCusto) {
+              var mA = margemHtml(liquidoAtual, custo);
+              html +=
+                '<div class="drow"><span class="k">Margem nesse preço (custo ' + brl(custo) + ')</span>' +
+                '<span class="v ' + (mA.margem >= 0 ? "pos" : "neg") + '">' + brl(mA.margem) +
+                (mA.pct != null ? "<small>" + num(mA.pct, 1) + "% do líquido</small>" : "") + "</span></div>";
+            }
+            html += "</div>";
+            if (dif != null) {
+              html += dif >= 0
+                ? '<p class="verdict good">Nesse preço você recebe pelo menos o mesmo que na loja.</p>'
+                : '<p class="verdict bad">Nesse preço você recebe ' + brl(Math.abs(dif)) +
+                  " a menos do que na loja, a cada venda.</p>";
+            }
+            html += "</section>";
+          }
+
+          if (temCusto) {
+            var m = margemHtml(liquidoSugerido, custo);
+            html +=
+              '<section class="card" aria-label="Sua margem no preço sugerido">' +
+                "<h2>Sua margem no preço sugerido</h2>" +
+                '<div class="detail-rows">' +
+                  '<div class="drow"><span class="k">Líquido que você recebe</span><span class="v">' + brl(liquidoSugerido) + "</span></div>" +
+                  '<div class="drow"><span class="k">Custo do produto</span><span class="v">− ' + brl(custo) + "</span></div>" +
+                  '<div class="drow"><span class="k">Sobra (margem)</span>' +
+                    '<span class="v ' + (m.margem >= 0 ? "pos" : "neg") + '">' + brl(m.margem) +
+                    (m.pct != null ? "<small>" + num(m.pct, 1) + "% do líquido</small>" : "") + "</span></div>" +
+                "</div>" +
+                (m.margem >= 0
+                  ? '<p class="verdict good">O preço sugerido cobre o custo e ainda sobra ' + brl(m.margem) + " por venda.</p>"
+                  : '<p class="verdict bad">Atenção: nem o preço sugerido cobre o custo. Faltam ' + brl(Math.abs(m.margem)) + " por venda.</p>") +
+              "</section>";
+          } else if (sugerido != null && !temAtual) {
+            html +=
+              '<section class="card"><p class="hint" style="margin:0">' +
+              "Quer ver a margem? Preencha o <strong>custo do produto</strong>. " +
+              "Quer comparar com o preço de hoje? Preencha o <strong>preço atual no iFood</strong>.</p></section>";
+          }
+
+          els.detalhes.innerHTML = html;
+        }
+
+        function renderPromo(loja, taxa, taxaValida, custo) {
+          var lista = ler(els.lista);
+          var descontoBruto = ler(els.desconto) || 0;
+
+          if (lista == null || lista <= 0 || !taxaValida) {
+            els.promo.innerHTML =
+              '<div class="empty-state"><strong>Monte a promoção</strong>' +
+              "Informe o preço de lista (ou toque em “Usar o preço sugerido”) " +
+              "e o desconto. O resultado aparece aqui.</div>";
+            return;
+          }
+
+          var desconto = descontoTipo === "pct"
+            ? lista * Math.max(0, descontoBruto) / 100
+            : Math.max(0, descontoBruto);
+          var descontoEfetivo = Math.min(desconto, lista);
+          var clientePaga = lista - descontoEfetivo;
+          var taxaRetida = lista * taxa;
+          var liquido = lista - taxaRetida - descontoEfetivo;
+
+          var html =
+            '<div class="detail-rows">' +
+              '<div class="drow"><span class="k">Cliente paga</span><span class="v">' + brl(clientePaga) +
+                (descontoEfetivo > 0
+                  ? "<small>" + brl(lista) + " − " + brl(descontoEfetivo) + " de desconto</small>"
+                  : "<small>sem desconto</small>") + "</span></div>" +
+              '<div class="drow"><span class="k">Preço de lista</span><span class="v">' + brl(lista) + "</span></div>" +
+              '<div class="drow"><span class="k">− Taxa do iFood sobre a lista</span><span class="v">− ' + brl(taxaRetida) + "</span></div>" +
+              '<div class="drow"><span class="k">− Desconto que você banca</span><span class="v">− ' + brl(descontoEfetivo) + "</span></div>" +
+              '<div class="drow"><span class="k">Você recebe líquido</span>' +
+                '<span class="v ' + (liquido >= 0 ? "pos" : "neg") + '">' + brl(liquido) + "</span></div>";
+
+          if (loja != null && loja > 0) {
+            var difLoja = liquido - loja;
+            html +=
+              '<div class="drow"><span class="k">Diferença pro preço da loja (' + brl(loja) + ')</span>' +
+              '<span class="v ' + (difLoja >= 0 ? "pos" : "neg") + '">' + sinal(difLoja) + "</span></div>";
+          }
+          html += "</div>";
+
+          if (desconto > lista) {
+            html += '<p class="verdict neutral">O desconto passou do preço de lista, então foi limitado ao valor da lista (cliente paga R$ 0,00).</p>';
+          }
+
+          if (custo != null && custo >= 0) {
+            var sobra = liquido - custo;
+            var pct = liquido > 0 ? (sobra / liquido) * 100 : null;
+            html += sobra >= 0
+              ? '<p class="verdict good">Ainda cobre o custo de ' + brl(custo) + ": sobram " + brl(sobra) +
+                (pct != null ? " (" + num(pct, 1) + "% do líquido)" : "") + " por venda.</p>"
+              : '<p class="verdict bad">Não cobre o custo de ' + brl(custo) + ": faltam " + brl(Math.abs(sobra)) +
+                " por venda nessa promoção.</p>";
+          } else {
+            html += '<p class="verdict neutral">Preencha o custo do produto lá em cima pra saber se a promoção ainda cobre o custo.</p>';
+          }
+
+          els.promo.innerHTML = html;
+        }
+
+        // Análise técnica da margem + sugestões (desconto, combo, campanha).
+        // Base: o preço atual no iFood, se informado; senão, o preço sugerido.
+        // Modelo do desconto: sai 100% do bolso da loja, além da taxa sobre a
+        // lista (mesmo modelo do simulador de promoção acima).
+        function renderAnalise(taxa, taxaValida, atual, custo, sugerido) {
+          var temAtual = atual != null && atual > 0;
+          var base = temAtual ? atual : sugerido;
+
+          if (base == null || !taxaValida) {
+            els.analise.innerHTML =
+              '<div class="empty-state"><strong>Falta o preço pra analisar</strong>' +
+              "Informe o preço da loja (ou o preço atual no iFood) e o custo do produto. " +
+              "Aí esta análise mostra a folga da margem e o que dá pra fazer com ela.</div>";
+            return;
+          }
+          if (custo == null || custo < 0) {
+            els.analise.innerHTML =
+              '<div class="empty-state"><strong>Falta o custo do produto</strong>' +
+              "Sem o custo não dá pra saber a sobra. Preencha o custo lá em cima " +
+              "e a análise aparece aqui, com sugestão " +
+              "de desconto, combo e campanha.</div>";
+            return;
+          }
+
+          var liquido = base * (1 - taxa);
+          var taxaRetida = base - liquido;
+          var sobra = liquido - custo;
+          var margemPct = liquido > 0 ? (sobra / liquido) * 100 : 0;
+          var custoPct = liquido > 0 ? (custo / liquido) * 100 : 0;
+          var markup = custo > 0 ? liquido / custo : null;
+          var equilibrioExato = custo / (1 - taxa);
+          var equilibrio = arredonda90(equilibrioExato);
+          var folgaPctLista = base > 0 ? (sobra / base) * 100 : 0;
+          // Maior desconto que ainda mantém a margem alvo:
+          // (sobra − D) / (líquido − D) ≥ alvo  →  D ≤ (sobra − alvo×líquido) / (1 − alvo)
+          var descontoSeguro = Math.max(0, Math.min(sobra,
+            (sobra - margemAlvo * liquido) / (1 - margemAlvo)));
+          var jaAbaixoDoAlvo = margemPct < margemAlvo * 100;
+          // Preço no iFood pra atingir a margem alvo com esse custo
+          var precoAlvo = arredonda90((custo / (1 - margemAlvo)) / (1 - taxa));
+          var alvoPct = num(margemAlvo * 100, 0);
+
+          var classe, rotulo;
+          if (sobra < 0) { classe = "prejuizo"; rotulo = "Prejuízo"; }
+          else if (margemPct < 15) { classe = "apertada"; rotulo = "Margem apertada"; }
+          else if (margemPct < 30) { classe = "ok"; rotulo = "Margem ok, com limite"; }
+          else { classe = "folgada"; rotulo = "Margem folgada"; }
+
+          function celula(k, v, d, cls) {
+            return '<div class="tech-cell"><span class="tk">' + k + '</span>' +
+              '<span class="tv ' + (cls || "") + '">' + v + '</span>' +
+              (d ? '<span class="td">' + d + "</span>" : "") + "</div>";
+          }
+
+          var html =
+            '<p class="verdict neutral" style="margin-top:2px">Base da análise: ' +
+              (temAtual ? "preço atual no iFood" : "preço sugerido") + " de <strong>" + brl(base) + "</strong> · " +
+              '<span class="badge ' + classe + '">' + rotulo + "</span></p>" +
+            '<div class="detail-rows">' +
+              '<div class="drow"><span class="k">Preço no iFood (base)</span><span class="v">' + brl(base) + "</span></div>" +
+              '<div class="drow"><span class="k">− Taxa do iFood (' + num(taxa * 100, taxa * 100 % 1 ? 1 : 0) + '%)</span><span class="v">− ' + brl(taxaRetida) + "</span></div>" +
+              '<div class="drow"><span class="k">= Líquido que você recebe</span><span class="v">' + brl(liquido) + "</span></div>" +
+              '<div class="drow"><span class="k">− Custo do produto</span><span class="v">− ' + brl(custo) + "</span></div>" +
+              '<div class="drow"><span class="k">= Sobra por venda</span>' +
+                '<span class="v ' + (sobra >= 0 ? "pos" : "neg") + '">' + brl(sobra) + "</span></div>" +
+            "</div>" +
+            '<div class="tech-grid">' +
+              celula("Margem sobre o líquido", num(margemPct, 1) + "%",
+                "de cada R$ 1,00 que cai pra loja, sobram " + brl(Math.max(0, margemPct) / 100),
+                sobra >= 0 ? "pos" : "neg") +
+              celula("Markup sobre o custo", markup != null ? num(markup) + "×" : "—",
+                "o líquido é " + (markup != null ? num(markup) : "—") + "× o custo") +
+              celula("Custo no líquido", num(custoPct, 1) + "%",
+                "o custo consome essa parte do que você recebe") +
+              celula("Ponto de equilíbrio", brl(equilibrio),
+                "preço mínimo no iFood pra cobrir o custo (conta exata: " + brl(equilibrioExato) + ")") +
+              celula("Folga pra desconto", sobra > 0 ? brl(sobra) : brl(0),
+                sobra > 0
+                  ? "teto sem prejuízo: " + num(folgaPctLista, 1) + "% do preço de lista"
+                  : "sem folga: qualquer desconto aumenta o prejuízo") +
+              celula("Desconto seguro", brl(descontoSeguro),
+                jaAbaixoDoAlvo
+                  ? "a margem já está abaixo dos " + alvoPct + "% que você quer manter"
+                  : "maior desconto mantendo margem de " + alvoPct + "%") +
+            "</div>";
+
+          // ---- Cenários: desconto, Hits/campanha e combo ----
+          function cenario(nome, desc, clientePaga, sobraDepois, liquidoDepois) {
+            var margemDepois = liquidoDepois > 0 ? (sobraDepois / liquidoDepois) * 100 : 0;
+            var status, cls;
+            if (sobraDepois < 0) { status = "prejuízo de " + brl(Math.abs(sobraDepois)); cls = "neg"; }
+            else if (margemDepois >= margemAlvo * 100) { status = "mantém a margem de " + alvoPct + "% (" + num(margemDepois, 1) + "%)"; cls = "pos"; }
+            else { status = "cobre o custo, mas margem cai pra " + num(margemDepois, 1) + "%"; cls = ""; }
+            return '<div class="scenario">' +
+              '<span class="s-name">' + nome + "</span>" +
+              '<span class="s-nums"><span class="pay">cliente paga ' + brl(clientePaga) + "</span>" +
+              '<span class="left ' + cls + '">sobra ' + brl(sobraDepois) + "</span></span>" +
+              '<span class="s-desc">' + desc + " Resultado: " + status + ".</span></div>";
+          }
+
+          var d10 = base * 0.10, d20 = base * 0.20;
+          var comboPct = margemPct >= 30 ? 15 : margemPct >= 15 ? 10 : margemPct > 0 ? 5 : 0;
+          var comboLista = base * 2;
+          var comboDesconto = comboLista * comboPct / 100;
+          var comboLiquido = comboLista * (1 - taxa) - comboDesconto;
+          var comboSobra = comboLiquido - custo * 2;
+
+          html += "<h3>Cenários com essa sobra</h3>" +
+            cenario("Desconto de 10% no item",
+              "Você banca " + brl(d10) + " de desconto.",
+              base - d10, sobra - d10, liquido - d10) +
+            cenario("Desconto de 20% (mais agressivo)",
+              "Você banca " + brl(d20) + " de desconto.",
+              base - d20, sobra - d20, liquido - d20) +
+            cenario("Campanha / Hits: R$ 5,00 de desconto",
+              "Desconto fixo de " + brl(5) + ", como no simulador acima.",
+              Math.max(0, base - 5), sobra - 5, liquido - 5) +
+            cenario("Combo com 2 unidades" + (comboPct > 0 ? " e " + comboPct + "% off" : " (sem desconto)"),
+              "Lista de " + brl(comboLista) + (comboPct > 0 ? " menos " + brl(comboDesconto) + " de desconto" : "") +
+              "; custo de " + brl(custo * 2) + " pelas duas. Sobra por unidade: " + brl(comboSobra / 2) + ".",
+              comboLista - comboDesconto, comboSobra, comboLiquido);
+
+          // ---- Recomendação conforme o tamanho da sobra ----
+          var recs = [];
+          if (sobra < 0) {
+            recs.push("<strong>Não dê desconto nem entre em campanha com esse preço:</strong> " +
+              "você já perde " + brl(Math.abs(sobra)) + " por venda, e cada real de desconto aumenta a perda.");
+            recs.push("<strong>Suba o preço:</strong> o mínimo pra empatar é " + brl(equilibrio) +
+              "; pra manter margem de " + alvoPct + "%, o preço no iFood precisa ser " + brl(precoAlvo) + ".");
+            recs.push("<strong>Ou revise o custo</strong> (ingrediente, porção, embalagem) antes de pensar em promoção — " +
+              "promoção em cima de prejuízo só vende mais prejuízo.");
+          } else if (margemPct < 15) {
+            recs.push("<strong>Margem apertada: desconto só pequeno e com teto.</strong> " +
+              "O máximo sem prejuízo é " + brl(sobra) + " por venda" +
+              (descontoSeguro > 0
+                ? ", e pra manter " + alvoPct + "% de margem o desconto seguro é de só " + brl(descontoSeguro) + "."
+                : "; a margem já está abaixo dos " + alvoPct + "% que você quer manter, então desconto aqui é investimento em volume, não sobra."));
+            recs.push(sobra - 5 >= 0
+              ? "<strong>O desconto de R$ 5,00 (tipo Hits) cabe, mas consome quase toda a folga:</strong> sobrariam " + brl(sobra - 5) + " por venda. Use só se o volume compensar."
+              : "<strong>Evite o desconto de R$ 5,00 (tipo Hits) e campanha com desconto bancado por você:</strong> ele passa da folga de " + brl(sobra) + " e vira prejuízo de " + brl(5 - sobra) + " por venda.");
+            recs.push("<strong>Combo:</strong> desconto pequeno (" + comboPct + "% em 2 unidades, como no cenário acima) " +
+              "ou junte este item com outro de margem alta, dando o desconto no conjunto — não nos dois itens separados.");
+            recs.push("<strong>Pra ganhar folga:</strong> a " + brl(precoAlvo) + " no iFood a margem chega nos " + alvoPct + "% que você quer manter.");
+          } else if (margemPct < 30) {
+            recs.push("<strong>Dá pra promover com limite:</strong> desconto seguro de até " + brl(descontoSeguro) +
+              " por venda mantendo margem de " + alvoPct + "%. Um teste de 10% (" + brl(d10) + ") deixa sobra de " + brl(sobra - d10) + ".");
+            recs.push("<strong>Campanha Inteligente / Hits:</strong> o desconto de R$ 5,00 deixa sobra de " + brl(sobra - 5) +
+              " por venda. Defina o teto do desconto da campanha em " + brl(descontoSeguro) + " pra não passar da sua margem mínima.");
+            recs.push("<strong>Combo atrativo:</strong> 2 unidades com " + comboPct + "% off — o cliente paga " +
+              brl(comboLista - comboDesconto) + ", o ticket sobe e ainda sobram " + brl(comboSobra) + " no combo (" + brl(comboSobra / 2) + " por unidade).");
+          } else {
+            recs.push("<strong>Você tem folga de verdade (" + brl(sobra) + " por venda):</strong> " +
+              "dá pra usar parte dela como investimento pra vender mais, sem precisar dar o desconto máximo. " +
+              "O teto mantendo margem de " + alvoPct + "% é " + brl(descontoSeguro) + " de desconto por venda.");
+            recs.push("<strong>Desconto direto:</strong> 10% (" + brl(d10) + ") ainda deixa sobra de " + brl(sobra - d10) +
+              "; mesmo 20% (" + brl(d20) + "), bem agressivo, deixa " + brl(sobra - d20) + ". Comece pelos 10% e só aprofunde se o volume responder.");
+            recs.push("<strong>Combo atrativo:</strong> 2 unidades com " + comboPct + "% off — cliente paga " +
+              brl(comboLista - comboDesconto) + " em vez de " + brl(comboLista) + ", e sobram " + brl(comboSobra) +
+              " no combo. É o jeito de transformar folga em ticket maior, em vez de só baratear o item sozinho.");
+            recs.push("<strong>Campanha Inteligente / Hits:</strong> o desconto de R$ 5,00 deixa sobra de " + brl(sobra - 5) +
+              " por venda — cabe com folga. Este é um bom item pra colocar em campanha, porque ele aguenta o desconto sem apertar a margem.");
+          }
+
+          html += "<h3>Sugestão pra este produto</h3>" +
+            '<ul class="rec-list"><li>' + recs.join("</li><li>") + "</li></ul>" +
+            '<p class="fine-print">Nesta análise, o desconto é contado como 100% bancado por você, além da taxa sobre o preço de lista. ' +
+            "Se na sua campanha parte do desconto for bancada pelo iFood, sua sobra fica maior que a simulada aqui. " +
+            "E confira se o custo informado já inclui embalagem e demais custos por venda — se não incluir, a sobra real é menor que a mostrada.</p>";
+
+          els.analise.innerHTML = html;
+        }
+
+        function renderFormula(taxaPct, taxaValida) {
+          var t = taxaValida ? taxaPct : 27;
+          var fator = num(1 - t / 100);
+          els.formula.innerHTML =
+            "<li><strong>Preço sugerido:</strong> pegue o preço da loja e divida pelo que sobra depois da taxa. " +
+              'Com taxa de ' + num(t, t % 1 ? 1 : 0) + '%, sobram ' + fator + " de cada real: " +
+              '<span class="math">preço da loja ÷ ' + fator + "</span> " +
+              "e depois arredonde <strong>pra cima</strong> até o preço terminar em <strong>,90</strong>.</li>" +
+            "<li><strong>Quanto você recebe:</strong> do preço que está no iFood, tire a taxa: " +
+              '<span class="math">preço no iFood × ' + fator + "</span> " +
+              "é o valor líquido que cai pra loja.</li>" +
+            "<li><strong>Promoção:</strong> o cliente paga o preço de lista menos o desconto. " +
+              "Pra você, a conta é <span class=\"math\">lista − taxa sobre a lista − desconto</span> — " +
+              "ou seja, o desconto sai inteiro do seu bolso, além da taxa.</li>" +
+            "<li><strong>Margem:</strong> <span class=\"math\">líquido − custo</span>. " +
+              "A porcentagem mostrada é essa sobra dividida pelo líquido que você recebe.</li>" +
+            "<li><strong>Ponto de equilíbrio:</strong> o preço mínimo no iFood pra cobrir o custo é " +
+              '<span class="math">custo ÷ ' + fator + "</span>, arredondado pra cima terminando em ,90.</li>" +
+            "<li><strong>Folga pra desconto:</strong> como o desconto sai inteiro do seu líquido, " +
+              "o teto sem prejuízo é a própria sobra. Pra manter uma margem mínima, o desconto seguro é " +
+              '<span class="math">(sobra − margem alvo × líquido) ÷ (1 − margem alvo)</span>.</li>';
+        }
+
+        function renderBarra(sugerido, liquido) {
+          if (sugerido == null) {
+            els.bar.classList.add("empty");
+            els.bar.innerHTML =
+              '<span><span class="s-k">Preço sugerido no iFood</span>' +
+              '<span class="s-v">Informe o preço da loja</span></span>';
+            return;
+          }
+          els.bar.classList.remove("empty");
+          els.bar.innerHTML =
+            '<span><span class="s-k">Sugerido no iFood</span><span class="s-v">' + brl(sugerido) + "</span></span>" +
+            '<span class="s-right"><span class="s-k">Você recebe</span><span class="s-v">' + brl(liquido) + "</span></span>";
+        }
+
+        /* ---------- Interações ---------- */
+
+        // Botões + / −
+        document.querySelectorAll(".step-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var el = $(btn.getAttribute("data-target"));
+            var dir = parseFloat(btn.getAttribute("data-dir"));
+            var kind = btn.getAttribute("data-kind");
+            var atualVal = ler(el) || 0;
+            var passo;
+            if (kind === "percent") passo = 1;
+            else if (kind === "desconto" && descontoTipo === "pct") passo = 1;
+            else passo = step;
+            var novo = Math.max(0, Math.round((atualVal + dir * passo) * 100) / 100);
+            if (el === els.taxa) novo = Math.min(99, novo);
+            escrever(el, novo);
+            if (el === els.lista) listaManual = true;
+            if (el === els.loja || el === els.custo || el === els.atual || el === els.taxa) limparExemplosAtivos();
+            calcular();
+            pulsar();
+          });
+        });
+
+        // Digitação (quem quiser) + formatar ao sair do campo
+        [els.loja, els.taxa, els.custo, els.atual, els.lista, els.desconto].forEach(function (el) {
+          el.addEventListener("input", function () {
+            if (el === els.lista) listaManual = true;
+            if (el !== els.lista && el !== els.desconto) limparExemplosAtivos();
+            calcular();
+          });
+          el.addEventListener("blur", function () {
+            var v = ler(el);
+            if (v != null) escrever(el, Math.max(0, v));
+            calcular();
+          });
+        });
+
+        // Passo do + / −
+        document.querySelectorAll("[data-step]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            step = parseFloat(btn.getAttribute("data-step"));
+            document.querySelectorAll("[data-step]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+          });
+        });
+
+        // Margem mínima da análise técnica
+        document.querySelectorAll("[data-alvo]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            margemAlvo = parseFloat(btn.getAttribute("data-alvo"));
+            document.querySelectorAll("[data-alvo]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            calcular();
+          });
+        });
+
+        // Tipo de desconto
+        function setDescontoTipo(tipo) {
+          descontoTipo = tipo;
+          els.tipoFixo.setAttribute("aria-pressed", tipo === "fixo" ? "true" : "false");
+          els.tipoPct.setAttribute("aria-pressed", tipo === "pct" ? "true" : "false");
+          els.descontoPrefix.textContent = tipo === "fixo" ? "R$" : "%";
+          els.descontoLabel.textContent = tipo === "fixo" ? "Valor do desconto" : "Desconto em porcentagem";
+          escrever(els.desconto, 0);
+          calcular();
+        }
+        els.tipoFixo.addEventListener("click", function () { setDescontoTipo("fixo"); });
+        els.tipoPct.addEventListener("click", function () { setDescontoTipo("pct"); });
+
+        $("hits").addEventListener("click", function () {
+          if (descontoTipo !== "fixo") setDescontoTipo("fixo");
+          escrever(els.desconto, 5);
+          calcular();
+          pulsar();
+        });
+        $("sem-desconto").addEventListener("click", function () {
+          escrever(els.desconto, 0);
+          calcular();
+        });
+        els.usarSugerido.addEventListener("click", function () {
+          listaManual = false;
+          if (ultimoSugerido != null) escrever(els.lista, ultimoSugerido);
+          calcular();
+        });
+        els.usarAtual.addEventListener("click", function () {
+          var a = ler(els.atual);
+          if (a != null && a > 0) { listaManual = true; escrever(els.lista, a); calcular(); }
+        });
+
+        // Exemplos prontos
+        function aplicarExemplo(loja, custo, atual, botao) {
+          escrever(els.loja, loja);
+          escrever(els.taxa, 27);
+          els.custo.value = custo == null ? "" : num(custo);
+          els.atual.value = atual == null ? "" : num(atual);
+          listaManual = false;
+          if (descontoTipo !== "fixo") setDescontoTipo("fixo");
+          escrever(els.desconto, 0);
+          limparExemplosAtivos();
+          botao.classList.add("active");
+          calcular();
+          pulsar();
+        }
+        function garantirTaxa() {
+          var t = ler(els.taxa);
+          if (t == null || t < 0 || t >= 100) escrever(els.taxa, 27);
+        }
+
+        // "Calcular produto" não apaga o preço que a pessoa já colocou:
+        // só preenche um valor de partida se o campo estiver vazio.
+        $("ex-fatia").addEventListener("click", function () {
+          var loja = ler(els.loja);
+          if (loja == null || loja <= 0) escrever(els.loja, 19.90);
+          garantirTaxa();
+          limparExemplosAtivos();
+          this.classList.add("active");
+          calcular();
+          pulsar();
+        });
+
+
+        $("limpar").addEventListener("click", function () {
+          els.loja.value = ""; els.custo.value = ""; els.atual.value = ""; els.lista.value = "";
+          escrever(els.taxa, 27);
+          escrever(els.desconto, 0);
+          listaManual = false;
+          limparExemplosAtivos();
+          calcular();
+        });
+
+        els.bar.addEventListener("click", function () {
+          $("resultados").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        function pulsar() {
+          var big = $("big-sugerido");
+          if (!big) return;
+          big.classList.remove("pop");
+          void big.offsetWidth;
+          big.classList.add("pop");
+        }
+
+        // Começa já com o exemplo da fatia calculado
+        aplicarExemplo(19.90, null, null, $("ex-fatia"));
+      })();
+    </script>
+  </body>
+</html>
